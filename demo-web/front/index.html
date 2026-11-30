@@ -3,99 +3,33 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#faf6f0">
-<title>Ma copropriété · Assemblée générale</title>
+<title>Assemblée générale</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&family=Space+Grotesk:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="style.css">
+<script>
+  // Deux directions visuelles, même parcours : « bulletin » (défaut) ou « aplats » (?style=aplats)
+  try { const s = new URLSearchParams(location.search).get("style"); if (s) localStorage.setItem("ag-style", s);
+    document.documentElement.dataset.style = s || localStorage.getItem("ag-style") || "bulletin"; } catch { document.documentElement.dataset.style = "bulletin"; }
+</script>
 </head>
 <body>
 <header class="top">
-  <div class="brand">
-    <span class="logo" aria-hidden="true">
-      <svg viewBox="0 0 32 32" width="30" height="30"><path d="M4 15 16 5l12 10" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 13v13h16V13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><path d="M13.5 26v-6.5h5V26" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/></svg>
-    </span>
-    <div>
-      <div class="brand-name" id="resName">Ma copropriété</div>
-      <div class="brand-sub" id="agRef">Chargement…</div>
-    </div>
-  </div>
+  <div class="mark"><span id="resName">Copropriété</span><span class="ref" id="agRef"></span></div>
   <div class="who">
-    <label id="demoLabel" class="who-label hidden" for="accountSelect">Démo, je suis :</label>
+    <label id="demoLabel" class="hidden" for="accountSelect">Vous êtes</label>
     <select id="accountSelect" class="hidden"></select>
-    <button id="btnConnect" class="btn ghost small" type="button">Me connecter</button>
+    <button id="btnConnect" class="link" type="button">Se connecter</button>
   </div>
 </header>
 
-<main>
-  <section class="hello">
-    <h1 id="helloTitle">Bonjour !</h1>
-    <p id="helloText">Un instant, nous chargeons votre résidence…</p>
-  </section>
+<main id="screen" aria-live="polite"><p class="lead">Un instant.</p></main>
 
-  <!-- Copropriétaire : le vote en cours, et rien d'autre -->
-  <section id="viewCopro" class="hidden"></section>
-
-  <!-- Syndic : ce qui se passe maintenant + les 4 actions -->
-  <section id="viewSyndic" class="hidden">
-    <div id="syndicNow"></div>
-    <h2 class="section-title">Que souhaitez-vous faire ?</h2>
-    <div class="tiles">
-      <button class="tile" id="tileVote" type="button">
-        <span class="tile-ico">🗳️</span><span class="tile-title">Ouvrir un vote</span>
-        <span class="tile-text" id="tileVoteText">Poser une question à la résidence</span>
-      </button>
-      <button class="tile" id="tileLot" type="button">
-        <span class="tile-ico">🏠</span><span class="tile-title">Ajouter un lot</span>
-        <span class="tile-text">Inscrire un logement et son propriétaire</span>
-      </button>
-      <button class="tile" id="tileVente" type="button">
-        <span class="tile-ico">🔑</span><span class="tile-title">Enregistrer une vente</span>
-        <span class="tile-text">Le lot et ses voix changent de propriétaire</span>
-      </button>
-      <button class="tile hidden" id="tileFiger" type="button">
-        <span class="tile-ico">📐</span><span class="tile-title">Figer les tantièmes</span>
-        <span class="tile-text">Calculer la part de chacun, une fois pour toutes</span>
-      </button>
-    </div>
-  </section>
-
-  <!-- Visiteur : lecture seule -->
-  <section id="viewGuest" class="hidden"></section>
-
-  <section id="historySection" class="hidden">
-    <h2 class="section-title">Décisions de la résidence</h2>
-    <div id="history" class="history"></div>
-  </section>
-
-  <details id="repartition" class="card fold">
-    <summary><span>Qui possède quoi&nbsp;? <span class="muted">Répartition des tantièmes</span></span><span class="muted small" id="repSummary"></span></summary>
-    <p class="note" id="repRegle"></p>
-    <div class="scroll">
-      <table class="tbl">
-        <thead><tr><th>Propriétaire</th><th>Lot(s)</th><th class="num">Tantièmes</th><th>Part de la résidence</th><th class="num">Voix</th><th class="num">Jetons détenus</th></tr></thead>
-        <tbody id="repList"></tbody>
-      </table>
-    </div>
-    <h3 class="sub">Par type de logement</h3>
-    <div class="scroll">
-      <table class="tbl">
-        <thead><tr><th>Type</th><th class="num">Coef.</th><th class="num">Lots</th><th class="num">Tantièmes / lot</th><th class="num">Total</th></tr></thead>
-        <tbody id="typeList"></tbody>
-      </table>
-    </div>
-    <p class="note">Coef. : pondération du barème appliquée à la surface. Les tantièmes sont répartis au prorata des surfaces pondérées, puis figés. 1 tantième = 1 jeton = 1 voix.</p>
-  </details>
-
-  <details class="card fold">
-    <summary><span>Historique technique <span class="muted">Transactions et contrats</span></span></summary>
-    <ul id="log" class="log"></ul>
-    <p class="note" id="adresses"></p>
-  </details>
-</main>
-
-<footer class="foot" id="foot"></footer>
-
-<dialog id="sheet" aria-labelledby="sheetTitle"><div id="sheetBody"></div></dialog>
-<div id="toast" class="toast hidden" role="status"></div>
+<footer class="foot">
+  <nav id="nav"></nav>
+  <p id="foot"></p>
+</footer>
 
 <script src="vendor/ethers.umd.min.js"></script>
 <script src="config.js"></script>

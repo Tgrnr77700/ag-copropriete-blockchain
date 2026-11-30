@@ -12,32 +12,32 @@ cd ../demo-web
 node scripts/sync-config.js ../contrats/deployments/localhost.json
 python3 -m http.server 8080 -d front                     # puis http://localhost:8080
 ```
-Le sélecteur « Démo, je suis » en haut à droite bascule entre les comptes du nœud local (le syndic, 10 copropriétaires de la résidence Les Tilleuls, 2 acheteurs possibles), sans MetaMask, et se souvient du dernier choix. Le bouton MetaMask reste disponible.
+Le sélecteur « Vous êtes » en haut à droite bascule entre les comptes du nœud local (le syndic, 10 copropriétaires de la résidence Les Tilleuls, 2 acheteurs possibles), sans MetaMask, et se souvient du dernier choix. Le bouton MetaMask reste disponible.
 
 ## Ce que montre l'écran
-La page n'affiche que ce que la personne connectée peut faire, avec des mots simples.
+Un seul écran, une seule question, une seule action. Aucune icône : du texte, des filets, des couleurs.
 
-| Rôle | Ce qu'il voit | Gestes mesurés (nœud local) |
+| Rôle | L'écran | Gestes mesurés (nœud local) |
 |---|---|---|
-| **Copropriétaire** | « Un vote vous attend » : la question, la règle de majorité en une phrase, 3 gros boutons Pour / Contre / Je m'abstiens, puis une confirmation. Le permit et le dépôt des jetons sont invisibles. | Voter : **2 clics**, ~1,5 s. Avec MetaMask : + 1 signature et 1 confirmation |
-| **Syndic** | Le vote en cours (participation, résultat si l'on clôturait maintenant) puis 4 actions guidées, une par panneau. | Ouvrir un vote : 2 clics + 1 saisie · Clôturer : 2 clics · Ajouter un lot : 3 clics + 2 saisies · Enregistrer une vente : 3 clics + 1 saisie · Figer les tantièmes : 2 clics |
-| **Visiteur / notaire** | Les décisions et leurs résultats, en lecture seule. | — |
+| **Copropriétaire** | La question en grand, trois cases (Pour, Contre, Je m'abstiens), puis « Je confirme ». Ensuite, le tampon « A voté ». Le permit et le dépôt des jetons sont invisibles. | Voter : **2 clics**, ~1,4 s. Avec MetaMask : + 1 signature et 1 confirmation |
+| **Syndic** | Soit le vote en cours (« 5 sur 10 ont voté », résultat si l'on clôt maintenant, « Clore le vote »), soit « Quelle question poser à la résidence ? ». Le reste est en lien de pied de page : Ajouter un lot, Enregistrer une vente, Figer les tantièmes (tant qu'ils ne le sont pas). | Poser une question : 1 clic + 1 saisie · Clore : 2 clics · Ajouter un lot : 3 clics + 2 saisies · Vente : 3 clics + 1 saisie · Figer : 2 clics |
+| **Visiteur / notaire** | La question en cours et son résultat, en lecture seule. | — |
 
-Détails pensés pour aller vite :
-- adresses proposées dans une liste (plus besoin de recopier un 0x…), tantièmes d'un nouveau lot suggérés d'après la surface et le barème ;
-- récapitulatif avant chaque action (« Les 160 voix du T4 passeront de … à … ») ;
-- une vente bloquée par un vote en cours est signalée avant d'essayer ;
-- suivi en 3 étapes (portefeuille, enregistrement, c'est fait) et erreurs en français courant (annulation dans MetaMask, manque d'ETH de test, vote déjà fait…).
+Deux directions visuelles, même parcours, au choix par l'URL (le choix est mémorisé) :
+- `?style=bulletin` (défaut) : papier, encre, Fraunces, cases à cocher comme un bulletin de vote, tampon rouge « A voté ».
+- `?style=aplats` : fond sombre, grands aplats de couleur, Space Grotesk.
 
-La traçabilité reste disponible, repliée en bas de page : **Qui possède quoi ?** (wallet ↔ lots ↔ tantièmes ↔ part ↔ voix ↔ jetons, et l'agrégat par type de logement) et **Historique technique** (transactions, liens explorateur, adresses des contrats).
+Les polices viennent de Google Fonts ; hors ligne, la page retombe sur Georgia et la police système.
 
-Captures : `capture-vote.png`, `capture-syndic.png`, `capture-mobile.png`, `capture-repartition.png`.
+La traçabilité reste accessible par le lien **Registre** en pied de page : wallet ↔ lots ↔ tantièmes ↔ part ↔ voix ↔ jetons, l'agrégat par type de logement, le journal des transactions (liens explorateur) et les adresses des contrats. **Décisions** liste toutes les résolutions et leurs résultats.
+
+Captures : `capture-vote.png`, `capture-syndic.png`, `capture-mobile.png`, `capture-mobile-aplats.png`, `capture-deux-directions.png`, `capture-repartition.png` (registre).
 
 ## Parcours de démo (≈ 4 min, résidence Les Tilleuls)
-1. **Le syndic** (sélecteur « Démo, je suis ») : « Ouvrir un vote », titre « Ravalement de façade », majorité simple.
-2. **Copropriétaire n°1 (T4)** : Pour → Confirmer. **n°7 et n°8 (T1)** : Contre. Deux clics chacun.
-3. **Le syndic** : la carte du vote annonce déjà le résultat probable. « Clôturer le vote » : adopté à 160 contre 116 tantièmes, alors que les têtes donnent 1 contre 2. Les jetons sont rendus.
-4. **Le syndic** : « Enregistrer une vente », lot 0 (T4) vers l'acheteur n°11. Dans « Qui possède quoi ? », ses 160 tantièmes et ses jetons ont changé de wallet.
+1. **Le syndic** (sélecteur « Vous êtes ») : tape « Ravalement de façade », majorité simple, « Poser la question ».
+2. **Copropriétaire n°1 (T4)** : coche Pour, « Je confirme ». **n°7 et n°8 (T1)** : Contre. Deux clics chacun.
+3. **Le syndic** : l'écran annonce déjà le résultat probable. « Clore le vote », puis « Oui, clore définitivement » : adopté à 160 contre 116 tantièmes, alors que les têtes donnent 1 contre 2. Les jetons sont rendus.
+4. **Le syndic** : « Enregistrer une vente », lot 0 (T4) vers l'acheteur n°11. Dans « Registre », ses 160 tantièmes et ses jetons ont changé de wallet.
 5. Variante : `DEMO_VOTE=1` au déploiement fait voter les 10 comptes d'avance, comme dans les slides.
 
 ## Démo sur testnet Arbitrum Sepolia (pas de prod)
@@ -65,9 +65,9 @@ Le front est un simple dossier statique : on peut aussi le publier tel quel sur 
 
 **Ce qui se passe à l'écran**
 - Sans wallet : lecture seule via le RPC public. La répartition, les résolutions et les résultats sont consultables par n'importe qui (copropriétaire, notaire).
-- « Me connecter » : le front bascule MetaMask sur Arbitrum Sepolia, et ajoute le réseau s'il est inconnu. Changer de compte dans MetaMask recharge le rôle (syndic / copropriétaire).
+- « Se connecter » : le front bascule MetaMask sur Arbitrum Sepolia, et ajoute le réseau s'il est inconnu. Changer de compte dans MetaMask recharge le rôle (syndic / copropriétaire).
 - Chaque transaction du journal a un lien Arbiscan, et le pied de page liste les 3 adresses de contrat avec leur lien.
-- Si les tantièmes ne sont pas encore figés, « Ajouter un lot » ne demande que le type et la surface, et une tuile « Figer les tantièmes » apparaît (avec un aperçu de la répartition avant de valider).
+- Si les tantièmes ne sont pas encore figés, l'accueil du syndic propose « Ajouter un lot » (type et surface seulement) puis « Figer les tantièmes », avec un aperçu de la répartition avant de valider.
 
 ## Hypothèses
 - Vote = dépôt de tout le solde (pas de vote partiel), comme dans le contrat.
