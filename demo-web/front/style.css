@@ -192,3 +192,44 @@ h2 { font-family: var(--display); font-weight: 600; font-size: 24px; margin: 40p
 :root[data-style="rosso"] .list .t, :root[data-style="rosso"] h2 { font-weight: 800; }
 :root[data-style="rosso"] .foot { border-top: 3px solid var(--accent); }
 :root[data-style="rosso"] .foot nav button { font-weight: 600; }
+
+/* ---------- Trois variantes calmes sur fond blanc : sauge, ardoise, lin ----------
+ * Même mise en page que rosso, mais sans bandeau plein : un filet de couleur, des graisses moyennes, pas d'italique. */
+:root[data-style="sauge"]   { --accent: #4f7a65; --accent-soft: #eef3f0; --display: "DM Sans", system-ui, sans-serif; --text: "DM Sans", system-ui, sans-serif; }
+:root[data-style="ardoise"] { --accent: #3d5a80; --accent-soft: #eef2f7; --display: "IBM Plex Sans", system-ui, sans-serif; --text: "IBM Plex Sans", system-ui, sans-serif; }
+:root[data-style="lin"]     { --accent: #a0703a; --accent-soft: #f7f1e9; --display: "Newsreader", Georgia, serif; --text: "DM Sans", system-ui, sans-serif; }
+:root:is([data-style="sauge"], [data-style="ardoise"], [data-style="lin"]) {
+  --paper: #ffffff; --ink: #24282b; --soft: #73787c; --rule: #e7e8e6; --field: #fbfbfa;
+  --pour: var(--accent); --contre: #3b3f42; --abst: #cfd1cf; --radius: 10px;
+}
+:root:is([data-style="sauge"], [data-style="ardoise"], [data-style="lin"]) .top { border-bottom: 3px solid var(--accent); padding-bottom: 16px; }
+:root:is([data-style="sauge"], [data-style="ardoise"], [data-style="lin"]) .mark { font-weight: 700; font-size: 20px; color: var(--accent); }
+:root[data-style="lin"] .mark { font-weight: 600; font-size: 23px; }
+:root:is([data-style="sauge"], [data-style="ardoise"], [data-style="lin"]) .kicker b { color: var(--accent); }
+:root:is([data-style="sauge"], [data-style="ardoise"], [data-style="lin"]) h1 { font-weight: 600; letter-spacing: -.025em; line-height: 1.05; }
+:root[data-style="lin"] h1 { font-weight: 500; letter-spacing: -.02em; }
+:root:is([data-style="sauge"], [data-style="ardoise"], [data-style="lin"]) .ballot { border: 0; display: flex; flex-direction: column; gap: 10px; }
+:root:is([data-style="sauge"], [data-style="ardoise"], [data-style="lin"]) .ballot li { border: 0; }
+:root:is([data-style="sauge"], [data-style="ardoise"], [data-style="lin"]) .opt { border: 1.5px solid var(--rule); border-radius: var(--radius); padding: 20px 22px; background: #fff; }
+:root:is([data-style="sauge"], [data-style="ardoise"], [data-style="lin"]) .opt .box { width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--soft); }
+:root:is([data-style="sauge"], [data-style="ardoise"], [data-style="lin"]) .opt .word { font-weight: 600; font-size: clamp(26px, 4.6vw, 36px); }
+:root[data-style="lin"] .opt .word { font-weight: 500; }
+:root:is([data-style="sauge"], [data-style="ardoise"], [data-style="lin"]) .opt:hover { border-color: var(--accent); }
+:root:is([data-style="sauge"], [data-style="ardoise"], [data-style="lin"]) .opt:hover .word { text-decoration: none; }
+:root:is([data-style="sauge"], [data-style="ardoise"], [data-style="lin"]) .opt.on { border-color: var(--accent); background: var(--accent-soft); }
+:root:is([data-style="sauge"], [data-style="ardoise"], [data-style="lin"]) .opt.on .box { border-color: var(--accent); }
+:root:is([data-style="sauge"], [data-style="ardoise"], [data-style="lin"]) .opt.on .box::before { width: 12px; height: 12px; border-radius: 50%; background: var(--accent); transform: translate(-50%, -50%); }
+:root:is([data-style="sauge"], [data-style="ardoise"], [data-style="lin"]) .opt.on .box::after { display: none; }
+:root:is([data-style="sauge"], [data-style="ardoise"], [data-style="lin"]) .ballot.chosen .opt:not(.on) { opacity: .45; }
+:root:is([data-style="sauge"], [data-style="ardoise"], [data-style="lin"]) .btn { background: var(--accent); border-color: var(--accent); color: #fff; border-radius: var(--radius); font-weight: 600; }
+:root:is([data-style="sauge"], [data-style="ardoise"], [data-style="lin"]) .btn:hover { background: var(--ink); border-color: var(--ink); }
+:root:is([data-style="sauge"], [data-style="ardoise"], [data-style="lin"]) .f input, :root:is([data-style="sauge"], [data-style="ardoise"], [data-style="lin"]) .f select { border-bottom-color: var(--rule); border-bottom-width: 2px; }
+:root:is([data-style="sauge"], [data-style="ardoise"], [data-style="lin"]) .f.q input { font-weight: 600; }
+:root:is([data-style="sauge"], [data-style="ardoise"], [data-style="lin"]) .count { color: var(--accent); font-weight: 600; }
+:root:is([data-style="sauge"], [data-style="ardoise"], [data-style="lin"]) .bar { height: 10px; border-radius: 99px; overflow: hidden; background: #f0f1ef; }
+:root:is([data-style="sauge"], [data-style="ardoise"], [data-style="lin"]) .legend i { border-radius: 50%; }
+:root:is([data-style="sauge"], [data-style="ardoise"], [data-style="lin"]) .say { border-left: 0; background: var(--accent-soft); border-radius: var(--radius); padding: 12px 16px; }
+:root:is([data-style="sauge"], [data-style="ardoise"], [data-style="lin"]) .stamp { border: 2px solid var(--accent); color: var(--accent); background: var(--accent-soft); border-radius: 99px;
+  transform: none; font-weight: 600; font-size: clamp(30px, 6vw, 44px); padding: 12px 30px; animation: doux .4s ease-out; }
+@keyframes doux { from { opacity: 0; transform: translateY(6px); } }
+:root:is([data-style="sauge"], [data-style="ardoise"], [data-style="lin"]) .foot { border-top: 1px solid var(--rule); }
