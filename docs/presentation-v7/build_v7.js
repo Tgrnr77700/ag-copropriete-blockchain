@@ -1,4 +1,4 @@
-// Présentation v7 : charte « Aplats » de l'interface (fond anthracite, aplats Pour/Contre/Abstention, jaune d'action).
+// Présentation v7 (12 diapositives, plan imposé par le sujet du TP 2) : charte « Aplats » de l'interface (fond anthracite, aplats Pour/Contre/Abstention, jaune d'action).
 // Aucune icône : texte, filets, aplats de couleur. Captures réelles du front dans ./captures-v7/.
 // Lancer : NODE_PATH=<node_modules avec pptxgenjs> node build_v7.js AG_copropriete_presentation_v7.pptx
 const path = require("path");
@@ -172,17 +172,17 @@ const THEME = {
   txt(s, "MÊME VOTE, TROIS PONDÉRATIONS", { x: 0.6, y: 3.6, w: 9, h: 0.3, fontSize: 12, bold: true, color: K.soft, charSpacing: 1.5 });
   const cmp = [
     ["1 lot = 1 voix", 4, 4, "4 contre 4", "Rejetée", K.contre, false],
-    ["Tantièmes (notre choix)", 576, 232, "576 contre 232", "Adoptée", K.pour, true],
-    ["Quadratique (√ tantièmes)", 47.9, 30.5, "47,9 contre 30,5", "Adoptée", K.pour, false],
+    ["Tantièmes (notre choix)", 576, 232, "576 contre 232", "Approuvée", K.pour, true],
+    ["Quadratique (√ tantièmes)", 47.9, 30.5, "47,9 contre 30,5", "Approuvée", K.pour, false],
   ];
   for (let i = 0; i < 3; i++) {
     const [lab, p, c, val, verdict, vc, mine] = cmp[i];
-    const y = 4.0 + i * 0.72, bx = 3.3, bw = 3.9, pw = bw * p / (p + c);
+    const y = 4.0 + i * 0.72, bx = 3.3, bw = 3.55, pw = bw * p / (p + c);
     txt(s, lab, { x: 0.6, y, w: 2.65, h: 0.5, fontSize: 14, bold: mine, color: mine ? K.jaune : K.ink, valign: "middle" });
     rect(s, bx, y + 0.1, pw, 0.3, K.pour);
     rect(s, bx + pw, y + 0.1, bw - pw, 0.3, K.contre);
-    txt(s, val, { x: 7.35, y, w: 1.5, h: 0.5, fontSize: 12, color: K.soft, valign: "middle" });
-    txt(s, verdict, { x: 8.75, y, w: 1.0, h: 0.5, fontSize: 14, bold: true, color: vc, valign: "middle" });
+    txt(s, val, { x: 7.0, y, w: 1.5, h: 0.5, fontSize: 12, color: K.soft, valign: "middle" });
+    txt(s, verdict, { x: 8.5, y, w: 1.3, h: 0.5, fontSize: 14, bold: true, color: vc, valign: "middle" });
   }
   txt(s, [
     { text: "Les tantièmes, seuls conformes à la loi de 1965 (art. 22). ", options: { bold: true } },
@@ -203,97 +203,68 @@ const THEME = {
     txt(s, sub, { x: x + 0.25, y: y + 0.95, w: w - 0.5, h: h - 1.05, fontSize: 13, color: dark ? K.dark : K.soft });
   };
   const arrow = (x, y, w, h) => s.addShape(pres.shapes.LINE, { x, y, w, h, line: { color: K.soft, width: 1.5, endArrowType: "triangle" } });
-  block(0.6, 1.95, 3.7, 1.7, "Interface Aplats", "HTML + ethers v6, sans build. Un écran, une question, une action.", K.panel, false, "Front-end");
-  block(0.6, 4.45, 3.7, 1.7, "Wallet", "MetaMask sur Arbitrum Sepolia, ou comptes du nœud local.", K.panel, false, "Signature");
-  block(4.95, 2.75, 3.6, 2.6, "Smart contracts", "CoproWhitelist · CoproToken · AGVoting\nOpenZeppelin 5.6 · Solidity 0.8.28\n29 tests", K.jaune, true, "Source de vérité");
-  block(9.2, 1.95, 3.5, 1.7, "Registre et décisions", "Lus directement depuis les contrats et leurs events.", null, false, "Lecture publique");
-  block(9.2, 4.45, 3.5, 1.7, "PV en PDF", "Sur IPFS, empreinte stockée on-chain.", null, false, "Piste");
-  arrow(2.45, 3.7, 0, 0.7);
-  arrow(4.35, 5.0, 0.55, -0.5);
-  arrow(4.35, 2.8, 0.55, 0.5);
-  arrow(8.6, 3.3, 0.55, -0.55);
-  arrow(8.6, 4.8, 0.55, 0.5);
-  txt(s, "Tout ce qui fait foi est on-chain. Le front ne fait que lire et mettre en forme : il peut tomber sans compromettre l'AG.", { x: 0.6, y: 6.45, w: 12.1, h: 0.45, fontSize: 14, color: K.soft });
-  s.addNotes("Le front est volontairement minimal : une page HTML et ethers v6, sans build, qui parle directement aux contrats via le wallet. Le seul lien avec les contrats est un fichier de configuration généré depuis le déploiement (adresses et ABI). Les contrats sont la source de vérité. Le registre et la liste des décisions sont lus directement on-chain, sans serveur. Piste : le PV en PDF sur IPFS, avec son empreinte enregistrée on-chain.");
+  block(0.6, 1.9, 3.7, 1.5, "Interface Aplats", "HTML + ethers v6, sans build. Un écran, une question, une action.", K.panel, false, "Front-end");
+  block(0.6, 3.95, 3.7, 1.5, "Wallet", "MetaMask sur Arbitrum Sepolia, ou comptes du nœud local.", K.panel, false, "Signature");
+  block(4.95, 2.45, 3.6, 2.5, "Smart contracts", "CoproWhitelist · CoproToken · AGVoting\nOpenZeppelin 5.6 · Solidity 0.8.28\n29 tests", K.jaune, true, "Source de vérité");
+  block(9.2, 1.9, 3.5, 1.5, "Registre et décisions", "Lus directement depuis les contrats et leurs events.", null, false, "Lecture publique");
+  block(9.2, 3.95, 3.5, 1.5, "PV en PDF", "Sur IPFS, empreinte stockée on-chain.", null, false, "Piste");
+  arrow(2.45, 3.45, 0, 0.45);
+  arrow(4.35, 4.7, 0.55, -0.4);
+  arrow(4.35, 2.7, 0.55, 0.4);
+  arrow(8.6, 3.1, 0.55, -0.45);
+  arrow(8.6, 4.3, 0.55, 0.4);
+  const facts = [
+    [K.pour, "Tout ce qui fait foi est on-chain", "Le front ne stocke rien : il peut tomber sans compromettre l'AG."],
+    [K.jaune, "Une signature, une transaction", "voteWithPermit (EIP-2612) évite l'approve séparé."],
+    [K.abst, "Le notaire lit sans wallet", "Registre et décisions publics, en lecture seule."],
+  ];
+  for (let i = 0; i < 3; i++) {
+    const x = 0.6 + i * 4.1;
+    rect(s, x, 5.75, 3.9, 0.08, facts[i][0]);
+    txt(s, facts[i][1], { x, y: 5.95, w: 3.9, h: 0.38, fontSize: 15, bold: true });
+    txt(s, facts[i][2], { x, y: 6.35, w: 3.9, h: 0.55, fontSize: 12, color: K.soft });
+  }
+  s.addNotes("Le front est volontairement minimal : une page HTML et ethers v6, sans build, qui parle directement aux contrats via le wallet. Le seul lien avec les contrats est un fichier de configuration généré depuis le déploiement (adresses et ABI). Les contrats sont la source de vérité. Le registre et la liste des décisions sont lus directement on-chain, sans serveur. Piste : le PV en PDF sur IPFS, avec son empreinte enregistrée on-chain. En bas, trois choix : rien ne fait foi hors chaîne, une signature suffit pour voter grâce au permit, et le notaire lit sans wallet.");
 
   s = pres.addSlide({ masterName: "Contenu", sectionTitle: "Architecture applicative" });
-  s.addText("Copropriétaire : voter en 2 clics", { placeholder: "title" });
-  const ph = 4.45;
-  const steps = [["copro-question", "La question, trois aplats"], ["copro-choix", "Clic 1 : Pour. Clic 2 : Je confirme"], ["copro-a-vote", "Le tampon A voté et le résultat"]];
-  for (let i = 0; i < 3; i++) {
-    const x = 0.6 + i * 2.75;
-    txt(s, String(i + 1), { x, y: 1.85, w: 0.4, h: 0.35, fontSize: 16, bold: true, color: K.jaune });
-    phone(s, steps[i][0], x, 2.25, ph);
-    txt(s, steps[i][1], { x, y: 6.75, w: 2.5, h: 0.3, fontSize: 11, color: K.soft });
+  s.addText("L'interface : voter en 2 clics, gérer en 2 à 3", { placeholder: "title" });
+  const ph = 4.3;
+  const steps = [["copro-question", "Copropriétaire : la question"], ["copro-choix", "Clic 1 : Pour. Clic 2 : confirmer"], ["copro-a-vote", "Le tampon A voté"], ["syndic-en-cours", "Syndic : le vote, puis Clore"]];
+  for (let i = 0; i < 4; i++) {
+    const x = 0.6 + i * 2.3;
+    txt(s, String(i + 1), { x, y: 1.85, w: 0.4, h: 0.3, fontSize: 14, bold: true, color: i < 3 ? K.jaune : K.abst });
+    phone(s, steps[i][0], x, 2.2, ph);
+    txt(s, steps[i][1], { x, y: 6.6, w: 2.2, h: 0.3, fontSize: 10, color: K.soft });
   }
-  txt(s, "2", { x: 9.2, y: 1.75, w: 3.5, h: 1.6, fontSize: 110, bold: true, color: K.jaune });
-  txt(s, "clics pour voter", { x: 9.2, y: 3.35, w: 3.5, h: 0.45, fontSize: 20, bold: true });
-  hr(s, 9.2, 3.95, 3.5);
-  txt(s, lines([
-    "Signature permit (EIP-2612) et dépôt des jetons sont invisibles : une seule transaction.",
-    "≈ 1,4 s sur le nœud local. Avec MetaMask : 1 signature et 1 confirmation en plus.",
-    "Les jetons reviennent seuls à la clôture.",
-  ]), { x: 9.2, y: 4.1, w: 3.5, h: 2.8, fontSize: 13, color: K.ink });
-  s.addNotes("Le copropriétaire n°2 possède un T4 : 160 voix sur 1 000, affiché en haut. L'écran ne montre qu'une chose : la question, avec trois grands aplats. Premier clic sur Pour : les deux autres s'éteignent et un bouton jaune apparaît. Deuxième clic : « Je confirme ». Derrière, le front signe un permit EIP-2612 et appelle voteWithPermit : les jetons sont déposés en une seule transaction, sans approve séparé. Le tampon « A voté » s'affiche avec la barre de résultat. Pas d'emoji, pas d'icône : des aplats et du texte.");
-
-  s = pres.addSlide({ masterName: "Contenu", sectionTitle: "Architecture applicative" });
-  s.addText("Syndic : poser, puis clore, en 2 à 3 clics", { placeholder: "title" });
-  const ssteps = [["syndic-question", "Quelle question poser ?"], ["syndic-en-cours", "Le vote en cours, et son issue"], ["syndic-clore-confirm", "Clore : 2 clics, confirmés"]];
-  for (let i = 0; i < 3; i++) {
-    const x = 0.6 + i * 2.75;
-    txt(s, String(i + 1), { x, y: 1.85, w: 0.4, h: 0.35, fontSize: 16, bold: true, color: K.jaune });
-    phone(s, ssteps[i][0], x, 2.25, ph);
-    txt(s, ssteps[i][1], { x, y: 6.75, w: 2.5, h: 0.3, fontSize: 11, color: K.soft });
-  }
-  txt(s, "GESTES MESURÉS", { x: 9.2, y: 1.9, w: 3.5, h: 0.3, fontSize: 12, bold: true, color: K.soft, charSpacing: 1.5 });
+  txt(s, [{ text: "2", options: { fontSize: 60, bold: true, color: K.jaune } }, { text: "  clics pour voter", options: { fontSize: 15, bold: true } }], { x: 9.95, y: 1.8, w: 2.8, h: 1.0, valign: "middle" });
+  txt(s, "Permit et dépôt des jetons invisibles : une seule transaction. Jetons rendus à la clôture.", { x: 9.95, y: 2.8, w: 2.8, h: 0.8, fontSize: 11, color: K.soft });
+  hr(s, 9.95, 3.7, 2.75);
+  txt(s, "SYNDIC, GESTES MESURÉS", { x: 9.95, y: 3.85, w: 2.8, h: 0.3, fontSize: 10, bold: true, color: K.soft, charSpacing: 1.5 });
   const G = ["left", "right"];
   table(s, [
     row(["Poser une question", "1 clic + 1 saisie"], G),
     row(["Clore le vote", "2 clics"], G),
     row(["Figer les tantièmes", "2 clics"], G),
     row(["Ajouter un lot", "3 clics + 2 saisies"], G),
-    row(["Enregistrer une vente", "3 clics + 1 saisie"], G),
-  ], { x: 9.2, y: 2.3, w: 3.5, colW: [1.85, 1.65], rowH: 0.5, fontSize: 13 });
-  txt(s, "Une seule chose à l'écran : le vote en cours, ou la question à poser. Le reste est en lien de pied de page.", { x: 9.2, y: 5.2, w: 3.5, h: 1.2, fontSize: 13, color: K.soft });
-  s.addNotes("Le syndic voit soit la question à poser, soit le vote en cours. Poser une question : un titre, une précision facultative, la règle de décision, puis « Poser la question ». Pendant le vote, l'écran affiche combien ont voté et ce que donnerait la clôture maintenant. Clore : deux clics, le second confirme que c'est définitif. Les jetons sont rendus dans la même transaction. Les actions plus rares (ajouter un lot, enregistrer une vente, figer les tantièmes) sont en lien de pied de page, à 2 ou 3 clics.");
-
-  s = pres.addSlide({ masterName: "Contenu", sectionTitle: "Architecture applicative" });
-  s.addText("Ce qui vit on-chain, ce qui vit off-chain", { placeholder: "title" });
-  const A4 = ["left", "left", "left", "left"];
-  table(s, [
-    head(["Écran", "Ce qu'on y fait", "On-chain", "Off-chain"], A4),
-    row([{ text: "Copropriétaire", options: { bold: true, border: [NB, NB, { type: "solid", pt: 1, color: K.rule }, NB] } }, "Voir la question, voter, recevoir le tampon", "Dépôt des jetons, choix, poids", "Rien : l'écran ne fait que lire"], A4),
-    row([{ text: "Syndic", options: { bold: true, border: [NB, NB, { type: "solid", pt: 1, color: K.rule }, NB] } }, "Poser, clore, ajouter un lot, vente, figer", "Résolutions, résultats, lots, tantièmes", "Export du PV en PDF (piste)"], A4),
-    row([{ text: "Registre et Décisions", options: { bold: true, border: [NB, NB, { type: "solid", pt: 1, color: K.rule }, NB] } }, "Lecture publique, sans wallet", "Wallet ↔ lots ↔ tantièmes ↔ jetons", "Mise en page uniquement"], A4),
-  ], { x: 0.6, y: 1.95, w: 12.1, colW: [2.6, 3.7, 3.1, 2.7], rowH: [0.45, 0.8, 0.8, 0.8] });
-  const facts = [
-    [K.pour, "Pas de compte à créer", "L'identité, c'est l'adresse inscrite par le syndic."],
-    [K.jaune, "Une signature, une transaction", "voteWithPermit évite la transaction approve séparée."],
-    [K.abst, "Le notaire lit sans wallet", "Registre et décisions sont publics, en lecture seule."],
-  ];
-  for (let i = 0; i < 3; i++) {
-    const x = 0.6 + i * 4.1;
-    rect(s, x, 5.35, 3.9, 0.1, facts[i][0]);
-    txt(s, facts[i][1], { x, y: 5.6, w: 3.9, h: 0.4, fontSize: 16, bold: true });
-    txt(s, facts[i][2], { x, y: 6.05, w: 3.9, h: 0.7, fontSize: 13, color: K.soft });
-  }
-  s.addNotes("Trois écrans. Pour chacun, ce qui est écrit on-chain et ce qui reste off-chain. Tout ce qui compte est on-chain : le front ne stocke rien. Point d'UX : voteWithPermit (ERC-2612) évite la transaction approve séparée : une signature, une transaction. Le registre et les décisions se lisent sans wallet, par exemple par un notaire lors d'une vente.");
+    row(["Vente d'un lot", "3 clics + 1 saisie"], G),
+  ], { x: 9.95, y: 4.2, w: 2.8, colW: [1.45, 1.35], rowH: 0.45, fontSize: 11 });
+  s.addNotes("L'interface ne montre qu'une chose à la fois. Le copropriétaire n°2 possède un T4 : 160 voix sur 1 000. Il voit la question et trois grands aplats. Premier clic sur Pour, deuxième clic sur « Je confirme » : le front signe un permit EIP-2612 et appelle voteWithPermit, les jetons sont déposés en une seule transaction. Le tampon « A voté » s'affiche avec la barre de résultat. Côté syndic, l'écran montre le vote en cours et ce que donnerait la clôture maintenant ; clore prend deux clics, et les jetons sont rendus dans la même transaction. Poser une question, ajouter un lot, enregistrer une vente ou figer les tantièmes prennent 2 à 3 clics. Le registre et les décisions se lisent sans wallet.");
 
   // ---------- 9-10. Conception SC ----------
   pres.addSection({ title: "Conception du smart contract" });
   s = pres.addSlide({ masterName: "Contenu", sectionTitle: "Conception du smart contract" });
   s.addText("Trois contrats, une responsabilité chacun", { placeholder: "title" });
   const sc = [
-    ["CoproWhitelist.sol", "Ownable · AccessControl", ["Lots (type, surface, coef) puis figerTantiemes(1000)", "Wallet = somme de ses lots ; transferLot() à la vente", "Syndic propriétaire ; transferOwnership déplace SYNDIC_ROLE"], K.pour],
+    ["CoproWhitelist.sol", "Ownable · AccessControl", ["Lots (type, surface, coef) puis figerTantiemes(1000)", "Wallet = somme de ses lots ; transferLot() à la vente", "Rôles SYNDIC_ROLE et COPROPRIETAIRE_ROLE ; transferOwnership passe le relais au nouveau syndic"], K.pour],
     ["CoproToken.sol", "ERC20 · ERC20Permit", ["decimals() = 0 ; jetons = tantièmes × taux (1 par défaut)", "Taux fixé au déploiement, immuable", "_update() n'autorise que mint, dépôt, restitution et burn"], K.abst],
-    ["AGVoting.sol", "ReentrancyGuard · SafeERC20", ["Résolutions avec majorité art. 24, 25 ou 26", "vote() ou voteWithPermit() : dépôt des jetons", "closeResolution() puis restituer() par lots de 250"], K.jaune],
+    ["AGVoting.sol", "ReentrancyGuard · SafeERC20", ["Résolutions avec majorité art. 24, 25 ou 26", "vote() ou voteWithPermit() : dépôt des jetons, réservé à COPROPRIETAIRE_ROLE", "closeResolution() rend les jetons automatiquement (lots de 250)"], K.jaune],
   ];
   for (let i = 0; i < 3; i++) {
     const x = 0.6 + i * 4.1, w = 3.9;
     rect(s, x, 1.95, w, 1.05, sc[i][3]);
     txt(s, sc[i][0], { x: x + 0.22, y: 2.03, w: w - 0.4, h: 0.45, fontSize: 18, bold: true, color: K.dark, fontFace: MONO });
     txt(s, sc[i][1], { x: x + 0.22, y: 2.5, w: w - 0.4, h: 0.35, fontSize: 12, color: K.dark });
-    txt(s, lines(sc[i][2]), { x, y: 3.25, w, h: 2.3, fontSize: 14 });
+    txt(s, lines(sc[i][2]), { x, y: 3.25, w, h: 2.3, fontSize: 13 });
   }
   rect(s, 0.6, 5.75, 12.1, 1.0, K.panel);
   txt(s, [{ text: "Déploiement  ", options: { bold: true, color: K.jaune } }, { text: "CoproWhitelist(syndic, immatriculation, adresseBien) → CoproToken(registry, nom, symbole, taux) → AGVoting(registry, token, referenceAG), puis setToken(), setVotingContract(), addLot() × 10 et figerTantiemes(1000)." }], { x: 0.85, y: 5.8, w: 11.6, h: 0.9, fontSize: 13, valign: "middle" });
@@ -303,7 +274,7 @@ const THEME = {
   s.addText("Cycle de vie, sécurité et gas", { placeholder: "title" });
   rect(s, 0.6, 3.35, 1.9, 0.8, null, K.ink);
   txt(s, "EN COURS", { x: 0.6, y: 3.35, w: 1.9, h: 0.8, fontSize: 15, bold: true, align: "center", valign: "middle", charSpacing: 1 });
-  const states = [["ADOPTÉE", K.pour], ["REJETÉE", K.contre], ["CLÔTURÉE", K.abst]];
+  const states = [["APPROUVÉE", K.pour], ["REJETÉE", K.contre], ["CLÔTURÉE", K.abst]];
   for (let i = 0; i < 3; i++) {
     const y = 1.95 + i * 1.4;
     rect(s, 3.3, y, 1.9, 0.8, states[i][1]);
@@ -311,7 +282,7 @@ const THEME = {
     const dy = (y + 0.4) - 3.75;
     s.addShape(pres.shapes.LINE, { x: 2.5, y: Math.min(3.75, y + 0.4), w: 0.8, h: Math.abs(dy) || 0.001, flipV: dy < 0, line: { color: K.soft, width: 1.5, endArrowType: "triangle" } });
   }
-  txt(s, "closeResolution() fige le résultat selon la majorité choisie. Clôturée = aucun vote Pour ni Contre. Les jetons sont ensuite rendus.", { x: 0.6, y: 6.0, w: 4.9, h: 0.8, fontSize: 12, color: K.soft });
+  txt(s, [{ text: "Métriques on-chain par résolution : ", options: { bold: true, color: K.ink } }, { text: "tantièmes Pour / Contre / Abstention et état. Rattachées au contrat : immatriculation, adresse du bien, référence de l'AG. Clôturée = aucun vote Pour ni Contre." }], { x: 0.6, y: 6.0, w: 4.9, h: 0.8, fontSize: 12, color: K.soft });
   const pts = [
     [K.contre, "Réentrance", "vote, closeResolution et restituer sont nonReentrant ; statut et curseur écrits avant tout transfert. Testé avec un jeton malveillant."],
     [K.abst, "Whitelist forcée", "Contrôle dans _update() du jeton : tout transfert vers une adresse hors liste échoue avec NonWhitelisted."],
@@ -324,7 +295,7 @@ const THEME = {
     txt(s, pts[i][1], { x: 6.55, y, w: 6.1, h: 0.38, fontSize: 16, bold: true });
     txt(s, pts[i][2], { x: 6.55, y: y + 0.4, w: 6.1, h: 0.75, fontSize: 13, color: K.soft });
   }
-  s.addNotes("À gauche, la machine à états d'une résolution : En cours, puis à la clôture Adoptée, Rejetée, ou Clôturée si personne n'a voté Pour ni Contre. Les couleurs sont celles de l'interface. À droite, les exigences techniques du sujet : protection contre la réentrance pendant la restitution, interdiction des transferts hors whitelist au niveau du token, et optimisation du gas. La restitution se fait par curseur et par lots de 250 : au-delà, restituer(id, max), appelable par tous, termine le travail. Les majorités suivent la loi de 1965, article 26 complet (double majorité), et le plafonnement de l'article 22.");
+  s.addNotes("À gauche, la machine à états d'une résolution : En cours, puis à la clôture Approuvée (affichée « adoptée » à l'écran), Rejetée, ou Clôturée si personne n'a voté Pour ni Contre. Les couleurs sont celles de l'interface. À droite, les exigences techniques du sujet : protection contre la réentrance pendant la restitution, interdiction des transferts hors whitelist au niveau du token, et optimisation du gas. La restitution se fait par curseur et par lots de 250 : au-delà, restituer(id, max), appelable par tous, termine le travail. Les majorités suivent la loi de 1965, article 26 complet (double majorité), et le plafonnement de l'article 22.");
 
   // ---------- 11-12. Infra ----------
   pres.addSection({ title: "Infrastructure blockchain" });
