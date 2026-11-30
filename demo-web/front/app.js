@@ -92,29 +92,46 @@ async function init() {
 }
 async function useLocal(addr) { await setSigner(await st.readProvider.getSigner(addr)); }
 
+// Détection du wallet : EIP-6963 (MetaMask s'annonce), sinon window.ethereum (injection parfois tardive)
+async function findProvider() {
+  let found = null;
+  const onAnnounce = ev => {
+    const { info, provider } = ev.detail || {};
+    if (provider && (!found || info?.rdns === "io.metamask")) found = provider;
+  };
+  window.addEventListener("eip6963:announceProvider", onAnnounce);
+  window.dispatchEvent(new Event("eip6963:requestProvider"));
+  for (let i = 0; i < 10 && !found && !window.ethereum; i++) await new Promise(r => setTimeout(r, 100));
+  window.removeEventListener("eip6963:announceProvider", onAnnounce);
+  return found || window.ethereum?.providers?.find(p => p.isMetaMask) || window.ethereum || null;
+}
+
 // Bascule MetaMask sur le bon réseau, et l'ajoute s'il est inconnu (erreur 4902)
-async function ensureChain() {
+async function ensureChain(eth) {
   const hex = "0x" + CFG.chainId.toString(16);
-  if ((await window.ethereum.request({ method: "eth_chainId" })) === hex) return;
-  try { await window.ethereum.request({ method: "wallet_switchEthereumChain", params: [{ chainId: hex }] }); }
+  if ((await eth.request({ method: "eth_chainId" })) === hex) return;
+  try { await eth.request({ method: "wallet_switchEthereumChain", params: [{ chainId: hex }] }); }
   catch (e) {
     if (e.code !== 4902 && e?.data?.originalError?.code !== 4902) throw e;
-    await window.ethereum.request({ method: "wallet_addEthereumChain", params: [{
+    await eth.request({ method: "wallet_addEthereumChain", params: [{
       chainId: hex, chainName: CFG.chainName || CFG.network, rpcUrls: [CFG.rpcUrl],
       nativeCurrency: { name: "Ether", symbol: "ETH", decimals: 18 }, blockExplorerUrls: CFG.explorer ? [CFG.explorer] : [] }] });
   }
 }
 
 async function connectMetamask() {
-  if (!window.ethereum) return toast("MetaMask n'est pas installé", true);
-  await window.ethereum.request({ method: "eth_requestAccounts" });
-  await ensureChain();
-  const bp = new ethers.BrowserProvider(window.ethereum);
-  $("accountSelect").classList.add("hidden");
-  $("btnMetamask").textContent = "MetaMask connecté";
-  await setSigner(await bp.getSigner());
-  window.ethereum.on?.("accountsChanged", async () => setSigner(await new ethers.BrowserProvider(window.ethereum).getSigner()));
-  window.ethereum.on?.("chainChanged", () => location.reload());
+  const eth = await findProvider();
+  if (!eth) return toast("MetaMask introuvable : ouvrez cette page dans Chrome/Edge/Firefox avec l'extension MetaMask (pas dans le navigateur intégré de VS Code)", true);
+  try {
+    await eth.request({ method: "eth_requestAccounts" });
+    await ensureChain(eth);
+    const bp = new ethers.BrowserProvider(eth);
+    $("accountSelect").classList.add("hidden");
+    $("btnMetamask").textContent = "MetaMask connecté";
+    await setSigner(await bp.getSigner());
+    eth.on?.("accountsChanged", async () => setSigner(await new ethers.BrowserProvider(eth).getSigner()));
+    eth.on?.("chainChanged", () => location.reload());
+  } catch (e) { toast(e.code === 4001 ? "Connexion refusée dans MetaMask" : "Connexion MetaMask impossible : " + errMsg(e), true); }
 }
 
 async function setSigner(signer) {

@@ -12,21 +12,21 @@ cd ../demo-web
 node scripts/sync-config.js ../contrats/deployments/localhost.json
 python3 -m http.server 8080 -d front                     # puis http://localhost:8080
 ```
-Le sélecteur en haut à droite bascule entre les comptes du nœud local (Syndic, 16 copropriétaires de la résidence Les Tilleuls, 2 comptes libres pour les ventes), sans MetaMask. Le bouton MetaMask reste disponible.
+Le sélecteur en haut à droite bascule entre les comptes du nœud local (Syndic, 10 copropriétaires de la résidence Les Tilleuls, 2 comptes libres pour les ventes), sans MetaMask. Le bouton MetaMask reste disponible.
 
 ## Ce que montre l'écran
-- **Répartition des tantièmes · wallet ↔ propriété** (visible par tous) : pour chaque wallet, ses lots (type T1 à T4, surface), ses tantièmes, sa quote-part (‰ et %), son poids de vote et les jetons qu'il détient. À côté, un agrégat par type de lot : 2 T4 à 100, 4 T3 à 80, 4 T2 à 60, 6 T1 à 40 (base 1000). Le compte connecté est surligné.
+- **Répartition des tantièmes · wallet ↔ propriété** (visible par tous) : pour chaque wallet, ses lots (type T1 à T4, surface), ses tantièmes, sa quote-part (‰ et %), son poids de vote et les jetons qu'il détient. À côté, un agrégat par type de lot : 2 T4 à 160, 2 T3 à 128, 2 T2 à 96, 4 T1 à 58 (base 1000). Le compte connecté est surligné.
 - **Mon compte** : mes lots, mes tantièmes, ma part de la copropriété, mes jetons.
 - **Résolutions** : résultat en tantièmes (Pour / Contre / Abstention), décompte par têtes, majorité appliquée, restitution des jetons.
 - **Panneau syndic** : ajout d'un lot à un wallet (type, surface, tantièmes), vente d'un lot à un autre wallet, création et clôture des résolutions.
 
 ## Parcours de démo (≈ 4 min, résidence Les Tilleuls)
-1. **Syndic** : montrer la répartition. Un T4 pèse 100 tantièmes (10 %), un T1 40 (4 %), car les tantièmes suivent la surface pondérée.
+1. **Syndic** : montrer la répartition. Un T4 pèse 160 tantièmes (16 %), un T1 58 (5,8 %), car les tantièmes suivent la surface pondérée.
 2. Créer « Ravalement de façade » (art. 24). Une seule résolution peut être ouverte à la fois.
-3. **Copropriétaire #1 (T4)** vote Pour, **#11 et #12 (T1)** votent Contre : une signature permit puis une transaction chacun, le solde passe à 0 pendant le vote.
-4. **Syndic** clôture : Approuvée à 100 contre 80 tantièmes, alors que les têtes donnent 1 contre 2. C'est l'effet du poids des tantièmes. Les jetons sont restitués (3/3).
-5. **Syndic** vend le lot 0 (T4) au compte #17 : ses 100 tantièmes et ses jetons changent de wallet dans le tableau.
-6. Variante : `DEMO_VOTE=1` au déploiement fait voter les 16 comptes d'avance, comme dans les slides.
+3. **Copropriétaire #1 (T4)** vote Pour, **#7 et #8 (T1)** votent Contre : une signature permit puis une transaction chacun, le solde passe à 0 pendant le vote.
+4. **Syndic** clôture : Approuvée à 160 contre 116 tantièmes, alors que les têtes donnent 1 contre 2. C'est l'effet du poids des tantièmes. Les jetons sont restitués (3/3).
+5. **Syndic** vend le lot 0 (T4) au compte #11 : ses 160 tantièmes et ses jetons changent de wallet dans le tableau.
+6. Variante : `DEMO_VOTE=1` au déploiement fait voter les 10 comptes d'avance, comme dans les slides.
 
 ## Démo sur testnet Arbitrum Sepolia (pas de prod)
 Le front n'accepte que deux réseaux : 31337 (nœud local) et 421614 (Arbitrum Sepolia). `sync-config.js` refuse tout autre chainId, et le front aussi.

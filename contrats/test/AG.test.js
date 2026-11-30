@@ -275,7 +275,7 @@ async function tilleulsFixture(taux = 1n) {
   const voting = await ethers.deployContract("AGVoting", [await registry.getAddress(), await token.getAddress(), "AG 2026"]);
   await registry.setToken(await token.getAddress());
   await token.setVotingContract(await voting.getAddress());
-  const owners = signers.slice(1, 17);
+  const owners = signers.slice(1, 1 + LOTS.length);
   for (let i = 0; i < LOTS.length; i++) {
     await registry.addLot(owners[i].address, TYPES[LOTS[i].type], LOTS[i].surface, 100);
   }
@@ -287,33 +287,33 @@ const tilleulsTaux10 = () => tilleulsFixture(10n);
 describe("Lots et tantièmes : résidence Les Tilleuls", function () {
   it("ne whitelist personne tant que les tantièmes ne sont pas figés", async function () {
     const { registry, token, owners } = await loadFixture(tilleuls);
-    expect(await registry.lotCount()).to.equal(16n);
+    expect(await registry.lotCount()).to.equal(10n);
     expect(await registry.isWhitelisted(owners[0].address)).to.be.false;
     expect(await token.totalSupply()).to.equal(0n);
   });
 
-  it("calcule 1 000 tantièmes au prorata des surfaces (T4 = 100, T3 = 80, T2 = 60, T1 = 40)", async function () {
+  it("calcule 1 000 tantièmes au prorata des surfaces (T4 = 160, T3 = 128, T2 = 96, T1 = 58)", async function () {
     const { registry, token, owners } = await loadFixture(tilleuls);
     const [apercu] = await registry.simulerTantiemes(1000);
-    expect(apercu.map(Number)).to.deep.equal([100, 100, 80, 80, 80, 80, 60, 60, 60, 60, 40, 40, 40, 40, 40, 40]);
+    expect(apercu.map(Number)).to.deep.equal([160, 160, 128, 128, 96, 96, 58, 58, 58, 58]);
 
     await expect(registry.figerTantiemes(1000)).to.emit(registry, "TantiemesFiges");
     expect(await registry.totalTantiemes()).to.equal(1000n);
-    expect(await registry.tantiemes(owners[0].address)).to.equal(100n); // T4
-    expect(await registry.tantiemes(owners[15].address)).to.equal(40n); // T1
-    expect(await token.balanceOf(owners[0].address)).to.equal(100n); // jetons émis automatiquement
+    expect(await registry.tantiemes(owners[0].address)).to.equal(160n); // T4
+    expect(await registry.tantiemes(owners[9].address)).to.equal(58n); // T1
+    expect(await token.balanceOf(owners[0].address)).to.equal(160n); // jetons émis automatiquement
     expect(await token.totalSupply()).to.equal(1000n);
-    expect(await registry.nombreCoproprietaires()).to.equal(16n);
+    expect(await registry.nombreCoproprietaires()).to.equal(10n);
 
     const fiche = await registry.getCoproprietaire(owners[0].address);
     expect(fiche.lots[0].typeLot).to.equal(TYPES.T4);
     expect(fiche.lots[0].surfaceM2).to.equal(80n);
-    expect(fiche.tantiemes_).to.equal(100n);
-    expect(fiche.milliemes).to.equal(100n);
-    expect(fiche.poidsVote).to.equal(100n);
+    expect(fiche.tantiemes_).to.equal(160n);
+    expect(fiche.milliemes).to.equal(160n);
+    expect(fiche.poidsVote).to.equal(160n);
 
     const rep = await registry.getRepartition();
-    expect(rep.comptes).to.have.lengthOf(16);
+    expect(rep.comptes).to.have.lengthOf(10);
     expect(rep.tantiemes_.reduce((a, b) => a + b, 0n)).to.equal(1000n);
 
     await expect(registry.figerTantiemes(1000)).to.be.revertedWithCustomError(registry, "EtatDejaFige");
@@ -321,7 +321,7 @@ describe("Lots et tantièmes : résidence Les Tilleuls", function () {
       .to.be.revertedWithCustomError(registry, "EtatDejaFige");
   });
 
-  it("reproduit le vote d'exemple des slides : 520 Pour, 360 Contre, 120 Abstention -> approuvée", async function () {
+  it("reproduit le vote d'exemple des slides : 576 Pour, 232 Contre, 192 Abstention -> approuvée", async function () {
     const { registry, token, voting, owners } = await loadFixture(tilleuls);
     await registry.figerTantiemes(1000);
     await voting.createResolution("Ravalement de façade", "");
@@ -330,43 +330,43 @@ describe("Lots et tantièmes : résidence Les Tilleuls", function () {
       await voting.connect(owners[i]).vote(0, VOTE_EXEMPLE[i]);
     }
     const r = await voting.getResolution(0);
-    expect([r.pour, r.contre, r.abstention]).to.deep.equal([520n, 360n, 120n]);
+    expect([r.pour, r.contre, r.abstention]).to.deep.equal([576n, 232n, 192n]);
     const tetes = await voting.getDecompteTetes(0);
-    expect([tetes.nbPour, tetes.nbContre, tetes.nbAbstention]).to.deep.equal([6n, 8n, 2n]);
+    expect([tetes.nbPour, tetes.nbContre, tetes.nbAbstention]).to.deep.equal([4n, 4n, 2n]);
     await voting.closeResolution(0);
     expect((await voting.getResolution(0)).statut).to.equal(APPROUVEE);
-    expect(await token.balanceOf(owners[0].address)).to.equal(100n); // jetons restitués
+    expect(await token.balanceOf(owners[0].address)).to.equal(160n); // jetons restitués
   });
 
   it("applique le taux jeton/tantième (10 jetons par tantième)", async function () {
     const { registry, token, owners } = await loadFixture(tilleulsTaux10);
     await registry.figerTantiemes(1000);
     expect(await token.tauxJetonParTantieme()).to.equal(10n);
-    expect(await token.balanceOf(owners[0].address)).to.equal(1000n);
+    expect(await token.balanceOf(owners[0].address)).to.equal(1600n);
     expect(await token.totalSupply()).to.equal(10000n);
-    expect((await registry.getCoproprietaire(owners[0].address)).poidsVote).to.equal(1000n);
+    expect((await registry.getCoproprietaire(owners[0].address)).poidsVote).to.equal(1600n);
   });
 
   it("transfère les tantièmes et les jetons lors de la vente d'un lot", async function () {
     const { registry, token, owners, autre } = await loadFixture(tilleuls);
     await registry.figerTantiemes(1000);
     await expect(registry.transferLot(0, autre.address))
-      .to.emit(registry, "LotTransfere").withArgs(0, owners[0].address, autre.address, 100n);
+      .to.emit(registry, "LotTransfere").withArgs(0, owners[0].address, autre.address, 160n);
     expect(await registry.isWhitelisted(owners[0].address)).to.be.false;
     expect(await token.balanceOf(owners[0].address)).to.equal(0n);
-    expect(await token.balanceOf(autre.address)).to.equal(100n);
+    expect(await token.balanceOf(autre.address)).to.equal(160n);
     expect(await registry.totalTantiemes()).to.equal(1000n);
     // un wallet peut détenir plusieurs lots : il cumule les tantièmes
-    await registry.transferLot(15, autre.address);
-    expect(await registry.tantiemes(autre.address)).to.equal(140n);
-    expect((await registry.getLotsDe(autre.address)).map(Number)).to.deep.equal([0, 15]);
+    await registry.transferLot(9, autre.address);
+    expect(await registry.tantiemes(autre.address)).to.equal(218n);
+    expect((await registry.getLotsDe(autre.address)).map(Number)).to.deep.equal([0, 9]);
   });
 
   it("bloque la vente d'un lot dont les jetons sont déposés sur un vote", async function () {
     const { registry, token, voting, owners, autre } = await loadFixture(tilleuls);
     await registry.figerTantiemes(1000);
     await voting.createResolution("R", "");
-    await token.connect(owners[0]).approve(await voting.getAddress(), 100);
+    await token.connect(owners[0]).approve(await voting.getAddress(), 160);
     await voting.connect(owners[0]).vote(0, POUR);
     await expect(registry.transferLot(0, autre.address))
       .to.be.revertedWithCustomError(registry, "JetonsEnCoursDeVote");

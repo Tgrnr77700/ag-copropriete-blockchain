@@ -1,10 +1,10 @@
 // Déploie les 3 contrats, les relie et, en local, crée la résidence d'exemple « Les Tilleuls ».
 // Écrit les adresses et les ABI dans deployments/<réseau>.json pour le front.
-// Sur testnet : DEMO_WALLETS=0xA,0xB,... attribue les 16 lots des Tilleuls à ces wallets (en boucle s'il y en a
-// moins de 16 : un wallet peut alors détenir plusieurs lots). Sans DEMO_WALLETS, aucun lot n'est créé.
+// Sur testnet : DEMO_WALLETS=0xA,0xB,... attribue les 10 lots des Tilleuls à ces wallets (en boucle s'il y en a
+// moins de 10 : un wallet peut alors détenir plusieurs lots). Sans DEMO_WALLETS, aucun lot n'est créé.
 //   npx hardhat node                                         (terminal 1)
 //   npx hardhat run scripts/deploy.js --network localhost    (terminal 2)
-//   DEMO_VOTE=1 ... : ouvre aussi la résolution « Ravalement » et fait voter les 16 copropriétaires (sans clôturer)
+//   DEMO_VOTE=1 ... : ouvre aussi la résolution « Ravalement » et fait voter les 10 copropriétaires (sans clôturer)
 const fs = require("fs");
 const path = require("path");
 const { ethers, network, artifacts } = require("hardhat");
@@ -45,7 +45,7 @@ async function main() {
   const local = chainId === 31337;
   const wallets = process.env.DEMO_WALLETS
     ? process.env.DEMO_WALLETS.split(",").map((a) => ethers.getAddress(a.trim()))
-    : local ? signers.slice(1, 17).map((s) => s.address) : [];
+    : local ? signers.slice(1, 1 + LOTS.length).map((s) => s.address) : [];
   if (wallets.length > 0) {
     for (let i = 0; i < LOTS.length; i++) {
       const owner = wallets[i % wallets.length];

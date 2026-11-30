@@ -36,23 +36,23 @@ lot (type, surface m², coefficient de situation)
 
 ### Exemple : résidence « Les Tilleuls » (celle des slides)
 
-16 lots, 800 m², 1 000 tantièmes, 1 jeton par tantième (`scripts/residence-tilleuls.js`, déployé par `scripts/deploy.js`).
+10 lots, 500 m², 1 000 tantièmes, 1 jeton par tantième (`scripts/residence-tilleuls.js`, déployé par `scripts/deploy.js`).
 
 | Type | Lots | Surface | Tantièmes par lot | Total |
 |---|---|---|---|---|
-| T4 | 2 | 80 m² | 100 | 200 |
-| T3 | 4 | 64 m² | 80 | 320 |
-| T2 | 4 | 48 m² | 60 | 240 |
-| T1 | 6 | 32 m² | 40 | 240 |
-| **Total** | **16** | **800 m²** | | **1 000** |
+| T4 | 2 | 80 m² | 160 | 320 |
+| T3 | 2 | 64 m² | 128 | 256 |
+| T2 | 2 | 48 m² | 96 | 192 |
+| T1 | 4 | 29 m² | 58 | 232 |
+| **Total** | **10** | **500 m²** | | **1 000** |
 
-Un propriétaire de T4 pèse 2,5 fois un propriétaire de T1. Vote d'exemple (ravalement, article 24) : Pour 2 T4 + 4 T3 = 520, Contre 6 T1 + 2 T2 = 360, Abstention 2 T2 = 120 : **approuvée**. Ce scénario est rejoué dans les tests.
+Un propriétaire de T4 pèse environ 2,8 fois un propriétaire de T1. Vote d'exemple (ravalement, article 24) : Pour 2 T4 + 2 T3 = 576, Contre 4 T1 = 232, Abstention 2 T2 = 192 : **approuvée**. Ce scénario est rejoué dans les tests.
 
 ### Autres approches envisagées
 
 | Approche | Pour | Contre |
 |---|---|---|
-| **Surface pondérée + normalisation (retenue)** | Conforme à la loi, juste, explicable, entièrement on-chain | Un calcul initial un peu coûteux en gas (≈ 2,9 M pour 16 lots, une seule fois) |
+| **Surface pondérée + normalisation (retenue)** | Conforme à la loi, juste, explicable, entièrement on-chain | Un calcul initial un peu coûteux en gas (≈ 1,9 M pour 10 lots, une seule fois) |
 | Tantièmes importés de l'acte notarié (`addLotAvecTantiemes`) | Valeurs juridiquement opposables, pas de calcul | Pas de traçabilité du calcul ; aussi disponible dans le contrat |
 | Grille fixe par type (T1 = 40, T4 = 100…) | Très simple | Ignore la surface réelle et l'étage, deux T3 différents pèsent pareil |
 | Une voix par copropriétaire | Simple, égalitaire | Illégal pour une AG (sauf la condition « en nombre » de l'article 26, que l'on applique) |
@@ -80,7 +80,7 @@ Statuts : `0 EnCours`, `1 Approuvée`, `2 Rejetée`, `3 Clôturée` (clôturée 
 - Restitution par **curseur** : aucune écriture par votant, une seule écriture du curseur par lot. Les dépôts sont conservés pour l'audit du PV.
 - Restitution par lots de 250 maximum par transaction, pour ne jamais dépasser la limite de gas d'un bloc.
 - `voteWithPermit` évite la transaction `approve` séparée.
-- Mesures (tests) : vote ≈ 114 000 à 168 000 gas ; clôture + restitution de 16 votants ≈ 544 000 gas ; saisie d'un lot ≈ 104 000 gas ; calcul des tantièmes de 16 lots (avec émission des jetons) ≈ 2,9 M gas ; déploiement total ≈ 6,6 M gas. `REPORT_GAS=1 npm test` affiche le détail.
+- Mesures (tests) : vote ≈ 114 000 à 168 000 gas ; clôture + restitution de 10 votants ≈ 360 000 gas ; saisie d'un lot ≈ 104 000 gas ; calcul des tantièmes de 10 lots (avec émission des jetons) ≈ 1,9 M gas ; déploiement total ≈ 6,6 M gas. `REPORT_GAS=1 npm test` affiche le détail.
 
 ## Hypothèses (à valider)
 
@@ -111,7 +111,7 @@ Le projet est fait pour être testé, pas pour la production :
    npx hardhat vars set ETHERSCAN_API_KEY     # clé gratuite sur etherscan.io (API v2, valable pour Arbiscan)
    ```
    Les variables d'environnement du même nom marchent aussi. `ARB_SEPOLIA_RPC` permet d'utiliser un autre RPC (Alchemy, Infura).
-4. **Déployer**, avec la résidence Les Tilleuls répartie sur vos wallets de test (les adresses MetaMask des membres de l'équipe ; s'il y en a moins de 16, les lots sont distribués en boucle et un wallet cumule plusieurs lots) :
+4. **Déployer**, avec la résidence Les Tilleuls répartie sur vos wallets de test (les adresses MetaMask des membres de l'équipe ; s'il y en a moins de 10, les lots sont distribués en boucle et un wallet cumule plusieurs lots) :
    ```bash
    DEMO_WALLETS=0xAdresse1,0xAdresse2,0xAdresse3 npm run deploy:arbitrum-sepolia
    ```
@@ -131,7 +131,7 @@ npm test                       # 29 tests
 REPORT_GAS=1 npm test          # avec rapport de gas
 npx hardhat node               # terminal 1
 npm run deploy:local           # terminal 2 : résidence Les Tilleuls, écrit deployments/localhost.json (adresses + ABI)
-DEMO_VOTE=1 npm run deploy:local  # idem + résolution « Ravalement » votée par les 16 lots (non clôturée)
+DEMO_VOTE=1 npm run deploy:local  # idem + résolution « Ravalement » votée par les 10 lots (non clôturée)
 ```
 
 Si le téléchargement du compilateur est bloqué (réseau filtré), préfixer avec `SOLCJS=1` pour utiliser le compilateur npm `solc`.

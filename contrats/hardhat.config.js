@@ -39,7 +39,8 @@ module.exports = {
     arbitrumSepolia: {
       url: process.env.ARB_SEPOLIA_RPC || "https://sepolia-rollup.arbitrum.io/rpc",
       chainId: 421614,
-      accounts: TESTNET_PRIVATE_KEY ? [TESTNET_PRIVATE_KEY] : [],
+      // Clé ignorée si elle n'a pas le format 0x + 64 hex (ex. une adresse collée par erreur), pour ne pas bloquer le réseau local.
+      accounts: /^(0x)?[0-9a-fA-F]{64}$/.test(TESTNET_PRIVATE_KEY) ? [TESTNET_PRIVATE_KEY] : [],
     },
   },
   // Vérification du code source sur Arbiscan (API Etherscan v2 : une seule clé pour toutes les chaînes).

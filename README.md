@@ -34,17 +34,17 @@ lot (type, surface, coefficient de situation)
 
 ## Exemple : résidence « Les Tilleuls »
 
-C'est la copropriété utilisée dans les tests, la démo web et la présentation : 16 lots, 800 m², 1 000 tantièmes, 1 jeton par tantième.
+C'est la copropriété utilisée dans les tests, la démo web et la présentation : 10 lots, 500 m², 1 000 tantièmes, 1 jeton par tantième.
 
 | Type | Lots | Surface | Tantièmes par lot | Total |
 |---|---|---|---|---|
-| T4 | 2 | 80 m² | 100 | 200 |
-| T3 | 4 | 64 m² | 80 | 320 |
-| T2 | 4 | 48 m² | 60 | 240 |
-| T1 | 6 | 32 m² | 40 | 240 |
-| **Total** | **16** | **800 m²** | | **1 000** |
+| T4 | 2 | 80 m² | 160 | 320 |
+| T3 | 2 | 64 m² | 128 | 256 |
+| T2 | 2 | 48 m² | 96 | 192 |
+| T1 | 4 | 29 m² | 58 | 232 |
+| **Total** | **10** | **500 m²** | | **1 000** |
 
-Un propriétaire de T4 pèse 2,5 fois un propriétaire de T1. Vote d'exemple (ravalement, article 24) : Pour 520, Contre 360, Abstention 120, résolution **approuvée**.
+Un propriétaire de T4 pèse environ 2,8 fois un propriétaire de T1. Vote d'exemple (ravalement, article 24) : Pour 576, Contre 232, Abstention 192, résolution **approuvée**.
 
 ## Démarrage rapide
 
