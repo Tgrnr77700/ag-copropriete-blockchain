@@ -1,0 +1,19 @@
+# Dépendances et sorties de build
+node_modules/
+artifacts/
+cache/
+typechain-types/
+coverage/
+coverage.json
+
+# Secrets : ne jamais commiter de clé privée ni de clé d'API
+.env
+.env.*
+*.key
+*.pem
+
+# Système / éditeurs
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

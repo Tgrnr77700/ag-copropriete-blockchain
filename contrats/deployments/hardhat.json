@@ -1,0 +1,3033 @@
+{
+  "network": "hardhat",
+  "chainId": 31337,
+  "syndic": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+  "contracts": {
+    "CoproWhitelist": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+    "CoproToken": "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+    "AGVoting": "0x9fE46736679d2D9a65F0992F2272dE9f3c7fa6e0"
+  },
+  "explorer": null,
+  "constructorArgs": {
+    "CoproWhitelist": [
+      "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "AB1-234-567",
+      "Résidence Les Tilleuls, 8 allée des Tilleuls, 69003 Lyon"
+    ],
+    "CoproToken": [
+      "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+      "Tantiemes Les Tilleuls",
+      "TIL",
+      "1"
+    ],
+    "AGVoting": [
+      "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+      "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+      "AG ordinaire 2026"
+    ]
+  },
+  "residence": {
+    "nom": "Résidence Les Tilleuls",
+    "base": 1000,
+    "tauxJetonParTantieme": 1,
+    "lots": [
+      {
+        "compte": 1,
+        "address": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+        "lot": 0,
+        "type": "T4",
+        "surfaceM2": 80,
+        "tantiemesLot": 100,
+        "tantiemesWallet": 100,
+        "jetonsWallet": 100
+      },
+      {
+        "compte": 2,
+        "address": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+        "lot": 1,
+        "type": "T4",
+        "surfaceM2": 80,
+        "tantiemesLot": 100,
+        "tantiemesWallet": 100,
+        "jetonsWallet": 100
+      },
+      {
+        "compte": 3,
+        "address": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+        "lot": 2,
+        "type": "T3",
+        "surfaceM2": 64,
+        "tantiemesLot": 80,
+        "tantiemesWallet": 80,
+        "jetonsWallet": 80
+      },
+      {
+        "compte": 4,
+        "address": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+        "lot": 3,
+        "type": "T3",
+        "surfaceM2": 64,
+        "tantiemesLot": 80,
+        "tantiemesWallet": 80,
+        "jetonsWallet": 80
+      },
+      {
+        "compte": 5,
+        "address": "0x9965507D1a55bcC2695C58ba16FB37d819B0A4dc",
+        "lot": 4,
+        "type": "T3",
+        "surfaceM2": 64,
+        "tantiemesLot": 80,
+        "tantiemesWallet": 80,
+        "jetonsWallet": 80
+      },
+      {
+        "compte": 6,
+        "address": "0x976EA74026E726554dB657fA54763abd0C3a0aa9",
+        "lot": 5,
+        "type": "T3",
+        "surfaceM2": 64,
+        "tantiemesLot": 80,
+        "tantiemesWallet": 80,
+        "jetonsWallet": 80
+      },
+      {
+        "compte": 7,
+        "address": "0x14dC79964da2C08b23698B3D3cc7Ca32193d9955",
+        "lot": 6,
+        "type": "T2",
+        "surfaceM2": 48,
+        "tantiemesLot": 60,
+        "tantiemesWallet": 60,
+        "jetonsWallet": 60
+      },
+      {
+        "compte": 8,
+        "address": "0x23618e81E3f5cdF7f54C3d65f7FBc0aBf5B21E8f",
+        "lot": 7,
+        "type": "T2",
+        "surfaceM2": 48,
+        "tantiemesLot": 60,
+        "tantiemesWallet": 60,
+        "jetonsWallet": 60
+      },
+      {
+        "compte": 9,
+        "address": "0xa0Ee7A142d267C1f36714E4a8F75612F20a79720",
+        "lot": 8,
+        "type": "T2",
+        "surfaceM2": 48,
+        "tantiemesLot": 60,
+        "tantiemesWallet": 60,
+        "jetonsWallet": 60
+      },
+      {
+        "compte": 10,
+        "address": "0xBcd4042DE499D14e55001CcbB24a551F3b954096",
+        "lot": 9,
+        "type": "T2",
+        "surfaceM2": 48,
+        "tantiemesLot": 60,
+        "tantiemesWallet": 60,
+        "jetonsWallet": 60
+      },
+      {
+        "compte": 11,
+        "address": "0x71bE63f3384f5fb98995898A86B02Fb2426c5788",
+        "lot": 10,
+        "type": "T1",
+        "surfaceM2": 32,
+        "tantiemesLot": 40,
+        "tantiemesWallet": 40,
+        "jetonsWallet": 40
+      },
+      {
+        "compte": 12,
+        "address": "0xFABB0ac9d68B0B445fB7357272Ff202C5651694a",
+        "lot": 11,
+        "type": "T1",
+        "surfaceM2": 32,
+        "tantiemesLot": 40,
+        "tantiemesWallet": 40,
+        "jetonsWallet": 40
+      },
+      {
+        "compte": 13,
+        "address": "0x1CBd3b2770909D4e10f157cABC84C7264073C9Ec",
+        "lot": 12,
+        "type": "T1",
+        "surfaceM2": 32,
+        "tantiemesLot": 40,
+        "tantiemesWallet": 40,
+        "jetonsWallet": 40
+      },
+      {
+        "compte": 14,
+        "address": "0xdF3e18d64BC6A983f673Ab319CCaE4f1a57C7097",
+        "lot": 13,
+        "type": "T1",
+        "surfaceM2": 32,
+        "tantiemesLot": 40,
+        "tantiemesWallet": 40,
+        "jetonsWallet": 40
+      },
+      {
+        "compte": 15,
+        "address": "0xcd3B766CCDd6AE721141F452C550Ca635964ce71",
+        "lot": 14,
+        "type": "T1",
+        "surfaceM2": 32,
+        "tantiemesLot": 40,
+        "tantiemesWallet": 40,
+        "jetonsWallet": 40
+      },
+      {
+        "compte": 16,
+        "address": "0x2546BcD3c84621e976D8185a91A922aE77ECEc30",
+        "lot": 15,
+        "type": "T1",
+        "surfaceM2": 32,
+        "tantiemesLot": 40,
+        "tantiemesWallet": 40,
+        "jetonsWallet": 40
+      }
+    ]
+  },
+  "abi": {
+    "CoproWhitelist": [
+      {
+        "inputs": [
+          {
+            "internalType": "address",
+            "name": "syndic",
+            "type": "address"
+          },
+          {
+            "internalType": "string",
+            "name": "_immatriculation",
+            "type": "string"
+          },
+          {
+            "internalType": "string",
+            "name": "_adresseBien",
+            "type": "string"
+          }
+        ],
+        "stateMutability": "nonpayable",
+        "type": "constructor"
+      },
+      {
+        "inputs": [],
+        "name": "AccessControlBadConfirmation",
+        "type": "error"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "address",
+            "name": "account",
+            "type": "address"
+          },
+          {
+            "internalType": "bytes32",
+            "name": "neededRole",
+            "type": "bytes32"
+          }
+        ],
+        "name": "AccessControlUnauthorizedAccount",
+        "type": "error"
+      },
+      {
+        "inputs": [],
+        "name": "AdresseNulle",
+        "type": "error"
+      },
+      {
+        "inputs": [],
+        "name": "AucunLotACalculer",
+        "type": "error"
+      },
+      {
+        "inputs": [],
+        "name": "BaseNulle",
+        "type": "error"
+      },
+      {
+        "inputs": [],
+        "name": "CoefficientNul",
+        "type": "error"
+      },
+      {
+        "inputs": [],
+        "name": "EtatDejaFige",
+        "type": "error"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "address",
+            "name": "compte",
+            "type": "address"
+          }
+        ],
+        "name": "JetonsEnCoursDeVote",
+        "type": "error"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "uint256",
+            "name": "lotId",
+            "type": "uint256"
+          }
+        ],
+        "name": "LotInactif",
+        "type": "error"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "uint256",
+            "name": "lotId",
+            "type": "uint256"
+          }
+        ],
+        "name": "LotInconnu",
+        "type": "error"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "address",
+            "name": "compte",
+            "type": "address"
+          }
+        ],
+        "name": "NonInscrit",
+        "type": "error"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "address",
+            "name": "owner",
+            "type": "address"
+          }
+        ],
+        "name": "OwnableInvalidOwner",
+        "type": "error"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "address",
+            "name": "account",
+            "type": "address"
+          }
+        ],
+        "name": "OwnableUnauthorizedAccount",
+        "type": "error"
+      },
+      {
+        "inputs": [],
+        "name": "SurfaceNulle",
+        "type": "error"
+      },
+      {
+        "inputs": [],
+        "name": "TantiemesNuls",
+        "type": "error"
+      },
+      {
+        "inputs": [],
+        "name": "TokenDejaDefini",
+        "type": "error"
+      },
+      {
+        "anonymous": false,
+        "inputs": [
+          {
+            "indexed": true,
+            "internalType": "enum CoproWhitelist.TypeLot",
+            "name": "typeLot",
+            "type": "uint8"
+          },
+          {
+            "indexed": false,
+            "internalType": "uint256",
+            "name": "coefPct",
+            "type": "uint256"
+          }
+        ],
+        "name": "BaremeModifie",
+        "type": "event"
+      },
+      {
+        "anonymous": false,
+        "inputs": [
+          {
+            "indexed": true,
+            "internalType": "address",
+            "name": "compte",
+            "type": "address"
+          },
+          {
+            "indexed": false,
+            "internalType": "uint256",
+            "name": "tantiemes",
+            "type": "uint256"
+          }
+        ],
+        "name": "CoproprietaireAjoute",
+        "type": "event"
+      },
+      {
+        "anonymous": false,
+        "inputs": [
+          {
+            "indexed": true,
+            "internalType": "address",
+            "name": "compte",
+            "type": "address"
+          },
+          {
+            "indexed": false,
+            "internalType": "uint256",
+            "name": "tantiemes",
+            "type": "uint256"
+          }
+        ],
+        "name": "CoproprietaireRetire",
+        "type": "event"
+      },
+      {
+        "anonymous": false,
+        "inputs": [
+          {
+            "indexed": true,
+            "internalType": "uint256",
+            "name": "lotId",
+            "type": "uint256"
+          },
+          {
+            "indexed": true,
+            "internalType": "address",
+            "name": "proprietaire",
+            "type": "address"
+          },
+          {
+            "indexed": false,
+            "internalType": "enum CoproWhitelist.TypeLot",
+            "name": "typeLot",
+            "type": "uint8"
+          },
+          {
+            "indexed": false,
+            "internalType": "uint256",
+            "name": "surfaceM2",
+            "type": "uint256"
+          },
+          {
+            "indexed": false,
+            "internalType": "uint256",
+            "name": "coefSituation",
+            "type": "uint256"
+          },
+          {
+            "indexed": false,
+            "internalType": "uint256",
+            "name": "tantiemes",
+            "type": "uint256"
+          }
+        ],
+        "name": "LotAjoute",
+        "type": "event"
+      },
+      {
+        "anonymous": false,
+        "inputs": [
+          {
+            "indexed": true,
+            "internalType": "uint256",
+            "name": "lotId",
+            "type": "uint256"
+          },
+          {
+            "indexed": true,
+            "internalType": "address",
+            "name": "proprietaire",
+            "type": "address"
+          },
+          {
+            "indexed": false,
+            "internalType": "uint256",
+            "name": "tantiemes",
+            "type": "uint256"
+          }
+        ],
+        "name": "LotRetire",
+        "type": "event"
+      },
+      {
+        "anonymous": false,
+        "inputs": [
+          {
+            "indexed": true,
+            "internalType": "uint256",
+            "name": "lotId",
+            "type": "uint256"
+          },
+          {
+            "indexed": true,
+            "internalType": "address",
+            "name": "ancien",
+            "type": "address"
+          },
+          {
+            "indexed": true,
+            "internalType": "address",
+            "name": "nouveau",
+            "type": "address"
+          },
+          {
+            "indexed": false,
+            "internalType": "uint256",
+            "name": "tantiemes",
+            "type": "uint256"
+          }
+        ],
+        "name": "LotTransfere",
+        "type": "event"
+      },
+      {
+        "anonymous": false,
+        "inputs": [
+          {
+            "indexed": true,
+            "internalType": "address",
+            "name": "previousOwner",
+            "type": "address"
+          },
+          {
+            "indexed": true,
+            "internalType": "address",
+            "name": "newOwner",
+            "type": "address"
+          }
+        ],
+        "name": "OwnershipTransferred",
+        "type": "event"
+      },
+      {
+        "anonymous": false,
+        "inputs": [
+          {
+            "indexed": true,
+            "internalType": "bytes32",
+            "name": "role",
+            "type": "bytes32"
+          },
+          {
+            "indexed": true,
+            "internalType": "bytes32",
+            "name": "previousAdminRole",
+            "type": "bytes32"
+          },
+          {
+            "indexed": true,
+            "internalType": "bytes32",
+            "name": "newAdminRole",
+            "type": "bytes32"
+          }
+        ],
+        "name": "RoleAdminChanged",
+        "type": "event"
+      },
+      {
+        "anonymous": false,
+        "inputs": [
+          {
+            "indexed": true,
+            "internalType": "bytes32",
+            "name": "role",
+            "type": "bytes32"
+          },
+          {
+            "indexed": true,
+            "internalType": "address",
+            "name": "account",
+            "type": "address"
+          },
+          {
+            "indexed": true,
+            "internalType": "address",
+            "name": "sender",
+            "type": "address"
+          }
+        ],
+        "name": "RoleGranted",
+        "type": "event"
+      },
+      {
+        "anonymous": false,
+        "inputs": [
+          {
+            "indexed": true,
+            "internalType": "bytes32",
+            "name": "role",
+            "type": "bytes32"
+          },
+          {
+            "indexed": true,
+            "internalType": "address",
+            "name": "account",
+            "type": "address"
+          },
+          {
+            "indexed": true,
+            "internalType": "address",
+            "name": "sender",
+            "type": "address"
+          }
+        ],
+        "name": "RoleRevoked",
+        "type": "event"
+      },
+      {
+        "anonymous": false,
+        "inputs": [
+          {
+            "indexed": false,
+            "internalType": "uint256",
+            "name": "base",
+            "type": "uint256"
+          },
+          {
+            "indexed": false,
+            "internalType": "uint256",
+            "name": "surfacePondereeTotale",
+            "type": "uint256"
+          },
+          {
+            "indexed": false,
+            "internalType": "uint256",
+            "name": "nombreLots",
+            "type": "uint256"
+          }
+        ],
+        "name": "TantiemesFiges",
+        "type": "event"
+      },
+      {
+        "anonymous": false,
+        "inputs": [
+          {
+            "indexed": true,
+            "internalType": "address",
+            "name": "compte",
+            "type": "address"
+          },
+          {
+            "indexed": false,
+            "internalType": "uint256",
+            "name": "ancien",
+            "type": "uint256"
+          },
+          {
+            "indexed": false,
+            "internalType": "uint256",
+            "name": "nouveau",
+            "type": "uint256"
+          }
+        ],
+        "name": "TantiemesModifies",
+        "type": "event"
+      },
+      {
+        "anonymous": false,
+        "inputs": [
+          {
+            "indexed": true,
+            "internalType": "address",
+            "name": "token",
+            "type": "address"
+          }
+        ],
+        "name": "TokenDefini",
+        "type": "event"
+      },
+      {
+        "inputs": [],
+        "name": "COPROPRIETAIRE_ROLE",
+        "outputs": [
+          {
+            "internalType": "bytes32",
+            "name": "",
+            "type": "bytes32"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+      },
+      {
+        "inputs": [],
+        "name": "DEFAULT_ADMIN_ROLE",
+        "outputs": [
+          {
+            "internalType": "bytes32",
+            "name": "",
+            "type": "bytes32"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+      },
+      {
+        "inputs": [],
+        "name": "NB_TYPES",
+        "outputs": [
+          {
+            "internalType": "uint256",
+            "name": "",
+            "type": "uint256"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+      },
+      {
+        "inputs": [],
+        "name": "SYNDIC_ROLE",
+        "outputs": [
+          {
+            "internalType": "bytes32",
+            "name": "",
+            "type": "bytes32"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "address",
+            "name": "compte",
+            "type": "address"
+          },
+          {
+            "internalType": "uint256",
+            "name": "_tantiemes",
+            "type": "uint256"
+          }
+        ],
+        "name": "addCoproprietaire",
+        "outputs": [],
+        "stateMutability": "nonpayable",
+        "type": "function"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "address",
+            "name": "proprietaire",
+            "type": "address"
+          },
+          {
+            "internalType": "enum CoproWhitelist.TypeLot",
+            "name": "typeLot",
+            "type": "uint8"
+          },
+          {
+            "internalType": "uint32",
+            "name": "surfaceM2",
+            "type": "uint32"
+          },
+          {
+            "internalType": "uint16",
+            "name": "coefSituation",
+            "type": "uint16"
+          }
+        ],
+        "name": "addLot",
+        "outputs": [
+          {
+            "internalType": "uint256",
+            "name": "lotId",
+            "type": "uint256"
+          }
+        ],
+        "stateMutability": "nonpayable",
+        "type": "function"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "address",
+            "name": "proprietaire",
+            "type": "address"
+          },
+          {
+            "internalType": "enum CoproWhitelist.TypeLot",
+            "name": "typeLot",
+            "type": "uint8"
+          },
+          {
+            "internalType": "uint32",
+            "name": "surfaceM2",
+            "type": "uint32"
+          },
+          {
+            "internalType": "uint64",
+            "name": "_tantiemes",
+            "type": "uint64"
+          }
+        ],
+        "name": "addLotAvecTantiemes",
+        "outputs": [
+          {
+            "internalType": "uint256",
+            "name": "lotId",
+            "type": "uint256"
+          }
+        ],
+        "stateMutability": "nonpayable",
+        "type": "function"
+      },
+      {
+        "inputs": [],
+        "name": "adresseBien",
+        "outputs": [
+          {
+            "internalType": "string",
+            "name": "",
+            "type": "string"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+      },
+      {
+        "inputs": [],
+        "name": "baseTantiemes",
+        "outputs": [
+          {
+            "internalType": "uint256",
+            "name": "",
+            "type": "uint256"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+      },
+      {
+        "inputs": [],
+        "name": "etatFige",
+        "outputs": [
+          {
+            "internalType": "bool",
+            "name": "",
+            "type": "bool"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "uint256",
+            "name": "base",
+            "type": "uint256"
+          }
+        ],
+        "name": "figerTantiemes",
+        "outputs": [],
+        "stateMutability": "nonpayable",
+        "type": "function"
+      },
+      {
+        "inputs": [],
+        "name": "getBareme",
+        "outputs": [
+          {
+            "internalType": "uint16[9]",
+            "name": "",
+            "type": "uint16[9]"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "address",
+            "name": "compte",
+            "type": "address"
+          }
+        ],
+        "name": "getCoproprietaire",
+        "outputs": [
+          {
+            "components": [
+              {
+                "internalType": "address",
+                "name": "proprietaire",
+                "type": "address"
+              },
+              {
+                "internalType": "enum CoproWhitelist.TypeLot",
+                "name": "typeLot",
+                "type": "uint8"
+              },
+              {
+                "internalType": "uint32",
+                "name": "surfaceM2",
+                "type": "uint32"
+              },
+              {
+                "internalType": "uint16",
+                "name": "coefSituation",
+                "type": "uint16"
+              },
+              {
+                "internalType": "bool",
+                "name": "actif",
+                "type": "bool"
+              },
+              {
+                "internalType": "bool",
+                "name": "importe",
+                "type": "bool"
+              },
+              {
+                "internalType": "uint64",
+                "name": "tantiemes",
+                "type": "uint64"
+              }
+            ],
+            "internalType": "struct CoproWhitelist.Lot[]",
+            "name": "lots",
+            "type": "tuple[]"
+          },
+          {
+            "internalType": "uint256",
+            "name": "tantiemes_",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256",
+            "name": "milliemes",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256",
+            "name": "poidsVote",
+            "type": "uint256"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+      },
+      {
+        "inputs": [],
+        "name": "getCoproprietaires",
+        "outputs": [
+          {
+            "internalType": "address[]",
+            "name": "",
+            "type": "address[]"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "uint256",
+            "name": "lotId",
+            "type": "uint256"
+          }
+        ],
+        "name": "getLot",
+        "outputs": [
+          {
+            "components": [
+              {
+                "internalType": "address",
+                "name": "proprietaire",
+                "type": "address"
+              },
+              {
+                "internalType": "enum CoproWhitelist.TypeLot",
+                "name": "typeLot",
+                "type": "uint8"
+              },
+              {
+                "internalType": "uint32",
+                "name": "surfaceM2",
+                "type": "uint32"
+              },
+              {
+                "internalType": "uint16",
+                "name": "coefSituation",
+                "type": "uint16"
+              },
+              {
+                "internalType": "bool",
+                "name": "actif",
+                "type": "bool"
+              },
+              {
+                "internalType": "bool",
+                "name": "importe",
+                "type": "bool"
+              },
+              {
+                "internalType": "uint64",
+                "name": "tantiemes",
+                "type": "uint64"
+              }
+            ],
+            "internalType": "struct CoproWhitelist.Lot",
+            "name": "",
+            "type": "tuple"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "address",
+            "name": "compte",
+            "type": "address"
+          }
+        ],
+        "name": "getLotsDe",
+        "outputs": [
+          {
+            "internalType": "uint256[]",
+            "name": "",
+            "type": "uint256[]"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+      },
+      {
+        "inputs": [],
+        "name": "getRepartition",
+        "outputs": [
+          {
+            "internalType": "address[]",
+            "name": "comptes",
+            "type": "address[]"
+          },
+          {
+            "internalType": "uint256[]",
+            "name": "tantiemes_",
+            "type": "uint256[]"
+          },
+          {
+            "internalType": "uint256[]",
+            "name": "milliemes",
+            "type": "uint256[]"
+          },
+          {
+            "internalType": "uint256[]",
+            "name": "poidsVote",
+            "type": "uint256[]"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "bytes32",
+            "name": "role",
+            "type": "bytes32"
+          }
+        ],
+        "name": "getRoleAdmin",
+        "outputs": [
+          {
+            "internalType": "bytes32",
+            "name": "",
+            "type": "bytes32"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "bytes32",
+            "name": "role",
+            "type": "bytes32"
+          },
+          {
+            "internalType": "address",
+            "name": "account",
+            "type": "address"
+          }
+        ],
+        "name": "grantRole",
+        "outputs": [],
+        "stateMutability": "nonpayable",
+        "type": "function"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "bytes32",
+            "name": "role",
+            "type": "bytes32"
+          },
+          {
+            "internalType": "address",
+            "name": "account",
+            "type": "address"
+          }
+        ],
+        "name": "hasRole",
+        "outputs": [
+          {
+            "internalType": "bool",
+            "name": "",
+            "type": "bool"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+      },
+      {
+        "inputs": [],
+        "name": "immatriculation",
+        "outputs": [
+          {
+            "internalType": "string",
+            "name": "",
+            "type": "string"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "address",
+            "name": "compte",
+            "type": "address"
+          }
+        ],
+        "name": "isSyndic",
+        "outputs": [
+          {
+            "internalType": "bool",
+            "name": "",
+            "type": "bool"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "address",
+            "name": "compte",
+            "type": "address"
+          }
+        ],
+        "name": "isWhitelisted",
+        "outputs": [
+          {
+            "internalType": "bool",
+            "name": "",
+            "type": "bool"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+      },
+      {
+        "inputs": [],
+        "name": "lotCount",
+        "outputs": [
+          {
+            "internalType": "uint256",
+            "name": "",
+            "type": "uint256"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+      },
+      {
+        "inputs": [],
+        "name": "nombreCoproprietaires",
+        "outputs": [
+          {
+            "internalType": "uint256",
+            "name": "",
+            "type": "uint256"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+      },
+      {
+        "inputs": [],
+        "name": "owner",
+        "outputs": [
+          {
+            "internalType": "address",
+            "name": "",
+            "type": "address"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "address",
+            "name": "compte",
+            "type": "address"
+          }
+        ],
+        "name": "removeCoproprietaire",
+        "outputs": [],
+        "stateMutability": "nonpayable",
+        "type": "function"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "uint256",
+            "name": "lotId",
+            "type": "uint256"
+          }
+        ],
+        "name": "removeLot",
+        "outputs": [],
+        "stateMutability": "nonpayable",
+        "type": "function"
+      },
+      {
+        "inputs": [],
+        "name": "renounceOwnership",
+        "outputs": [],
+        "stateMutability": "nonpayable",
+        "type": "function"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "bytes32",
+            "name": "role",
+            "type": "bytes32"
+          },
+          {
+            "internalType": "address",
+            "name": "callerConfirmation",
+            "type": "address"
+          }
+        ],
+        "name": "renounceRole",
+        "outputs": [],
+        "stateMutability": "nonpayable",
+        "type": "function"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "bytes32",
+            "name": "role",
+            "type": "bytes32"
+          },
+          {
+            "internalType": "address",
+            "name": "account",
+            "type": "address"
+          }
+        ],
+        "name": "revokeRole",
+        "outputs": [],
+        "stateMutability": "nonpayable",
+        "type": "function"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "enum CoproWhitelist.TypeLot",
+            "name": "typeLot",
+            "type": "uint8"
+          },
+          {
+            "internalType": "uint16",
+            "name": "coefPct",
+            "type": "uint16"
+          }
+        ],
+        "name": "setCoefType",
+        "outputs": [],
+        "stateMutability": "nonpayable",
+        "type": "function"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "address",
+            "name": "_token",
+            "type": "address"
+          }
+        ],
+        "name": "setToken",
+        "outputs": [],
+        "stateMutability": "nonpayable",
+        "type": "function"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "uint256",
+            "name": "base",
+            "type": "uint256"
+          }
+        ],
+        "name": "simulerTantiemes",
+        "outputs": [
+          {
+            "internalType": "uint256[]",
+            "name": "t",
+            "type": "uint256[]"
+          },
+          {
+            "internalType": "uint256",
+            "name": "totalSP",
+            "type": "uint256"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "bytes4",
+            "name": "interfaceId",
+            "type": "bytes4"
+          }
+        ],
+        "name": "supportsInterface",
+        "outputs": [
+          {
+            "internalType": "bool",
+            "name": "",
+            "type": "bool"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "enum CoproWhitelist.TypeLot",
+            "name": "typeLot",
+            "type": "uint8"
+          },
+          {
+            "internalType": "uint256",
+            "name": "surfaceM2",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256",
+            "name": "coefSituation",
+            "type": "uint256"
+          }
+        ],
+        "name": "surfacePonderee",
+        "outputs": [
+          {
+            "internalType": "uint256",
+            "name": "",
+            "type": "uint256"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "address",
+            "name": "",
+            "type": "address"
+          }
+        ],
+        "name": "tantiemes",
+        "outputs": [
+          {
+            "internalType": "uint256",
+            "name": "",
+            "type": "uint256"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+      },
+      {
+        "inputs": [],
+        "name": "token",
+        "outputs": [
+          {
+            "internalType": "address",
+            "name": "",
+            "type": "address"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+      },
+      {
+        "inputs": [],
+        "name": "totalTantiemes",
+        "outputs": [
+          {
+            "internalType": "uint256",
+            "name": "",
+            "type": "uint256"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "uint256",
+            "name": "lotId",
+            "type": "uint256"
+          },
+          {
+            "internalType": "address",
+            "name": "nouveau",
+            "type": "address"
+          }
+        ],
+        "name": "transferLot",
+        "outputs": [],
+        "stateMutability": "nonpayable",
+        "type": "function"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "address",
+            "name": "newOwner",
+            "type": "address"
+          }
+        ],
+        "name": "transferOwnership",
+        "outputs": [],
+        "stateMutability": "nonpayable",
+        "type": "function"
+      }
+    ],
+    "CoproToken": [
+      {
+        "inputs": [
+          {
+            "internalType": "address",
+            "name": "_registry",
+            "type": "address"
+          },
+          {
+            "internalType": "string",
+            "name": "name_",
+            "type": "string"
+          },
+          {
+            "internalType": "string",
+            "name": "symbol_",
+            "type": "string"
+          },
+          {
+            "internalType": "uint256",
+            "name": "taux",
+            "type": "uint256"
+          }
+        ],
+        "stateMutability": "nonpayable",
+        "type": "constructor"
+      },
+      {
+        "inputs": [],
+        "name": "AdresseNulle",
+        "type": "error"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "address",
+            "name": "compte",
+            "type": "address"
+          },
+          {
+            "internalType": "uint256",
+            "name": "demande",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256",
+            "name": "restant",
+            "type": "uint256"
+          }
+        ],
+        "name": "DepasseTantiemes",
+        "type": "error"
+      },
+      {
+        "inputs": [],
+        "name": "ECDSAInvalidSignature",
+        "type": "error"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "uint256",
+            "name": "length",
+            "type": "uint256"
+          }
+        ],
+        "name": "ECDSAInvalidSignatureLength",
+        "type": "error"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "bytes32",
+            "name": "s",
+            "type": "bytes32"
+          }
+        ],
+        "name": "ECDSAInvalidSignatureS",
+        "type": "error"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "address",
+            "name": "spender",
+            "type": "address"
+          },
+          {
+            "internalType": "uint256",
+            "name": "allowance",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256",
+            "name": "needed",
+            "type": "uint256"
+          }
+        ],
+        "name": "ERC20InsufficientAllowance",
+        "type": "error"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "address",
+            "name": "sender",
+            "type": "address"
+          },
+          {
+            "internalType": "uint256",
+            "name": "balance",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256",
+            "name": "needed",
+            "type": "uint256"
+          }
+        ],
+        "name": "ERC20InsufficientBalance",
+        "type": "error"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "address",
+            "name": "approver",
+            "type": "address"
+          }
+        ],
+        "name": "ERC20InvalidApprover",
+        "type": "error"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "address",
+            "name": "receiver",
+            "type": "address"
+          }
+        ],
+        "name": "ERC20InvalidReceiver",
+        "type": "error"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "address",
+            "name": "sender",
+            "type": "address"
+          }
+        ],
+        "name": "ERC20InvalidSender",
+        "type": "error"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "address",
+            "name": "spender",
+            "type": "address"
+          }
+        ],
+        "name": "ERC20InvalidSpender",
+        "type": "error"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "uint256",
+            "name": "deadline",
+            "type": "uint256"
+          }
+        ],
+        "name": "ERC2612ExpiredSignature",
+        "type": "error"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "address",
+            "name": "signer",
+            "type": "address"
+          },
+          {
+            "internalType": "address",
+            "name": "owner",
+            "type": "address"
+          }
+        ],
+        "name": "ERC2612InvalidSigner",
+        "type": "error"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "address",
+            "name": "account",
+            "type": "address"
+          },
+          {
+            "internalType": "uint256",
+            "name": "currentNonce",
+            "type": "uint256"
+          }
+        ],
+        "name": "InvalidAccountNonce",
+        "type": "error"
+      },
+      {
+        "inputs": [],
+        "name": "InvalidShortString",
+        "type": "error"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "address",
+            "name": "compte",
+            "type": "address"
+          }
+        ],
+        "name": "JetonsEnCoursDeVote",
+        "type": "error"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "address",
+            "name": "compte",
+            "type": "address"
+          }
+        ],
+        "name": "NonWhitelisted",
+        "type": "error"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "address",
+            "name": "compte",
+            "type": "address"
+          }
+        ],
+        "name": "PasAutorise",
+        "type": "error"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "address",
+            "name": "compte",
+            "type": "address"
+          }
+        ],
+        "name": "PasSyndic",
+        "type": "error"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "string",
+            "name": "str",
+            "type": "string"
+          }
+        ],
+        "name": "StringTooLong",
+        "type": "error"
+      },
+      {
+        "inputs": [],
+        "name": "TauxNul",
+        "type": "error"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "address",
+            "name": "from",
+            "type": "address"
+          },
+          {
+            "internalType": "address",
+            "name": "to",
+            "type": "address"
+          }
+        ],
+        "name": "TransfertNonAutorise",
+        "type": "error"
+      },
+      {
+        "inputs": [],
+        "name": "VotingDejaDefini",
+        "type": "error"
+      },
+      {
+        "anonymous": false,
+        "inputs": [
+          {
+            "indexed": true,
+            "internalType": "address",
+            "name": "owner",
+            "type": "address"
+          },
+          {
+            "indexed": true,
+            "internalType": "address",
+            "name": "spender",
+            "type": "address"
+          },
+          {
+            "indexed": false,
+            "internalType": "uint256",
+            "name": "value",
+            "type": "uint256"
+          }
+        ],
+        "name": "Approval",
+        "type": "event"
+      },
+      {
+        "anonymous": false,
+        "inputs": [],
+        "name": "EIP712DomainChanged",
+        "type": "event"
+      },
+      {
+        "anonymous": false,
+        "inputs": [
+          {
+            "indexed": true,
+            "internalType": "address",
+            "name": "compte",
+            "type": "address"
+          },
+          {
+            "indexed": false,
+            "internalType": "uint256",
+            "name": "ancien",
+            "type": "uint256"
+          },
+          {
+            "indexed": false,
+            "internalType": "uint256",
+            "name": "nouveau",
+            "type": "uint256"
+          }
+        ],
+        "name": "Synchronise",
+        "type": "event"
+      },
+      {
+        "anonymous": false,
+        "inputs": [
+          {
+            "indexed": true,
+            "internalType": "address",
+            "name": "from",
+            "type": "address"
+          },
+          {
+            "indexed": true,
+            "internalType": "address",
+            "name": "to",
+            "type": "address"
+          },
+          {
+            "indexed": false,
+            "internalType": "uint256",
+            "name": "value",
+            "type": "uint256"
+          }
+        ],
+        "name": "Transfer",
+        "type": "event"
+      },
+      {
+        "anonymous": false,
+        "inputs": [
+          {
+            "indexed": true,
+            "internalType": "address",
+            "name": "voting",
+            "type": "address"
+          }
+        ],
+        "name": "VotingContractDefini",
+        "type": "event"
+      },
+      {
+        "inputs": [],
+        "name": "DOMAIN_SEPARATOR",
+        "outputs": [
+          {
+            "internalType": "bytes32",
+            "name": "",
+            "type": "bytes32"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "address",
+            "name": "owner",
+            "type": "address"
+          },
+          {
+            "internalType": "address",
+            "name": "spender",
+            "type": "address"
+          }
+        ],
+        "name": "allowance",
+        "outputs": [
+          {
+            "internalType": "uint256",
+            "name": "",
+            "type": "uint256"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "address",
+            "name": "spender",
+            "type": "address"
+          },
+          {
+            "internalType": "uint256",
+            "name": "value",
+            "type": "uint256"
+          }
+        ],
+        "name": "approve",
+        "outputs": [
+          {
+            "internalType": "bool",
+            "name": "",
+            "type": "bool"
+          }
+        ],
+        "stateMutability": "nonpayable",
+        "type": "function"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "address",
+            "name": "account",
+            "type": "address"
+          }
+        ],
+        "name": "balanceOf",
+        "outputs": [
+          {
+            "internalType": "uint256",
+            "name": "",
+            "type": "uint256"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+      },
+      {
+        "inputs": [],
+        "name": "decimals",
+        "outputs": [
+          {
+            "internalType": "uint8",
+            "name": "",
+            "type": "uint8"
+          }
+        ],
+        "stateMutability": "pure",
+        "type": "function"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "address",
+            "name": "to",
+            "type": "address"
+          }
+        ],
+        "name": "distribuer",
+        "outputs": [],
+        "stateMutability": "nonpayable",
+        "type": "function"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "address",
+            "name": "account",
+            "type": "address"
+          }
+        ],
+        "name": "droits",
+        "outputs": [
+          {
+            "internalType": "uint256",
+            "name": "",
+            "type": "uint256"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+      },
+      {
+        "inputs": [],
+        "name": "eip712Domain",
+        "outputs": [
+          {
+            "internalType": "bytes1",
+            "name": "fields",
+            "type": "bytes1"
+          },
+          {
+            "internalType": "string",
+            "name": "name",
+            "type": "string"
+          },
+          {
+            "internalType": "string",
+            "name": "version",
+            "type": "string"
+          },
+          {
+            "internalType": "uint256",
+            "name": "chainId",
+            "type": "uint256"
+          },
+          {
+            "internalType": "address",
+            "name": "verifyingContract",
+            "type": "address"
+          },
+          {
+            "internalType": "bytes32",
+            "name": "salt",
+            "type": "bytes32"
+          },
+          {
+            "internalType": "uint256[]",
+            "name": "extensions",
+            "type": "uint256[]"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "address",
+            "name": "account",
+            "type": "address"
+          }
+        ],
+        "name": "lockedOf",
+        "outputs": [
+          {
+            "internalType": "uint256",
+            "name": "",
+            "type": "uint256"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "address",
+            "name": "to",
+            "type": "address"
+          },
+          {
+            "internalType": "uint256",
+            "name": "amount",
+            "type": "uint256"
+          }
+        ],
+        "name": "mint",
+        "outputs": [],
+        "stateMutability": "nonpayable",
+        "type": "function"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "address",
+            "name": "",
+            "type": "address"
+          }
+        ],
+        "name": "minted",
+        "outputs": [
+          {
+            "internalType": "uint256",
+            "name": "",
+            "type": "uint256"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+      },
+      {
+        "inputs": [],
+        "name": "name",
+        "outputs": [
+          {
+            "internalType": "string",
+            "name": "",
+            "type": "string"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "address",
+            "name": "owner",
+            "type": "address"
+          }
+        ],
+        "name": "nonces",
+        "outputs": [
+          {
+            "internalType": "uint256",
+            "name": "",
+            "type": "uint256"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "address",
+            "name": "owner",
+            "type": "address"
+          },
+          {
+            "internalType": "address",
+            "name": "spender",
+            "type": "address"
+          },
+          {
+            "internalType": "uint256",
+            "name": "value",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256",
+            "name": "deadline",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint8",
+            "name": "v",
+            "type": "uint8"
+          },
+          {
+            "internalType": "bytes32",
+            "name": "r",
+            "type": "bytes32"
+          },
+          {
+            "internalType": "bytes32",
+            "name": "s",
+            "type": "bytes32"
+          }
+        ],
+        "name": "permit",
+        "outputs": [],
+        "stateMutability": "nonpayable",
+        "type": "function"
+      },
+      {
+        "inputs": [],
+        "name": "registry",
+        "outputs": [
+          {
+            "internalType": "contract ICoproWhitelist",
+            "name": "",
+            "type": "address"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "address",
+            "name": "voting",
+            "type": "address"
+          }
+        ],
+        "name": "setVotingContract",
+        "outputs": [],
+        "stateMutability": "nonpayable",
+        "type": "function"
+      },
+      {
+        "inputs": [],
+        "name": "symbol",
+        "outputs": [
+          {
+            "internalType": "string",
+            "name": "",
+            "type": "string"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "address",
+            "name": "account",
+            "type": "address"
+          }
+        ],
+        "name": "synchroniser",
+        "outputs": [],
+        "stateMutability": "nonpayable",
+        "type": "function"
+      },
+      {
+        "inputs": [],
+        "name": "tauxJetonParTantieme",
+        "outputs": [
+          {
+            "internalType": "uint256",
+            "name": "",
+            "type": "uint256"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+      },
+      {
+        "inputs": [],
+        "name": "totalSupply",
+        "outputs": [
+          {
+            "internalType": "uint256",
+            "name": "",
+            "type": "uint256"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "address",
+            "name": "to",
+            "type": "address"
+          },
+          {
+            "internalType": "uint256",
+            "name": "value",
+            "type": "uint256"
+          }
+        ],
+        "name": "transfer",
+        "outputs": [
+          {
+            "internalType": "bool",
+            "name": "",
+            "type": "bool"
+          }
+        ],
+        "stateMutability": "nonpayable",
+        "type": "function"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "address",
+            "name": "from",
+            "type": "address"
+          },
+          {
+            "internalType": "address",
+            "name": "to",
+            "type": "address"
+          },
+          {
+            "internalType": "uint256",
+            "name": "value",
+            "type": "uint256"
+          }
+        ],
+        "name": "transferFrom",
+        "outputs": [
+          {
+            "internalType": "bool",
+            "name": "",
+            "type": "bool"
+          }
+        ],
+        "stateMutability": "nonpayable",
+        "type": "function"
+      },
+      {
+        "inputs": [],
+        "name": "votingContract",
+        "outputs": [
+          {
+            "internalType": "address",
+            "name": "",
+            "type": "address"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+      }
+    ],
+    "AGVoting": [
+      {
+        "inputs": [
+          {
+            "internalType": "address",
+            "name": "_registry",
+            "type": "address"
+          },
+          {
+            "internalType": "address",
+            "name": "_token",
+            "type": "address"
+          },
+          {
+            "internalType": "string",
+            "name": "referenceAG_",
+            "type": "string"
+          }
+        ],
+        "stateMutability": "nonpayable",
+        "type": "constructor"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "address",
+            "name": "compte",
+            "type": "address"
+          }
+        ],
+        "name": "AucunJeton",
+        "type": "error"
+      },
+      {
+        "inputs": [],
+        "name": "ChoixInvalide",
+        "type": "error"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "uint256",
+            "name": "id",
+            "type": "uint256"
+          },
+          {
+            "internalType": "address",
+            "name": "compte",
+            "type": "address"
+          }
+        ],
+        "name": "DejaVote",
+        "type": "error"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "address",
+            "name": "compte",
+            "type": "address"
+          }
+        ],
+        "name": "PasCoproprietaire",
+        "type": "error"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "address",
+            "name": "compte",
+            "type": "address"
+          }
+        ],
+        "name": "PasSyndic",
+        "type": "error"
+      },
+      {
+        "inputs": [],
+        "name": "ReentrancyGuardReentrantCall",
+        "type": "error"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "uint256",
+            "name": "id",
+            "type": "uint256"
+          }
+        ],
+        "name": "ResolutionDejaOuverte",
+        "type": "error"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "uint256",
+            "name": "id",
+            "type": "uint256"
+          }
+        ],
+        "name": "ResolutionInconnue",
+        "type": "error"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "uint256",
+            "name": "id",
+            "type": "uint256"
+          }
+        ],
+        "name": "ResolutionNonOuverte",
+        "type": "error"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "uint256",
+            "name": "id",
+            "type": "uint256"
+          }
+        ],
+        "name": "RestitutionDejaTerminee",
+        "type": "error"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "address",
+            "name": "token",
+            "type": "address"
+          }
+        ],
+        "name": "SafeERC20FailedOperation",
+        "type": "error"
+      },
+      {
+        "anonymous": false,
+        "inputs": [
+          {
+            "indexed": true,
+            "internalType": "uint32",
+            "name": "ag",
+            "type": "uint32"
+          },
+          {
+            "indexed": false,
+            "internalType": "string",
+            "name": "referenceAG",
+            "type": "string"
+          }
+        ],
+        "name": "AGOuverte",
+        "type": "event"
+      },
+      {
+        "anonymous": false,
+        "inputs": [
+          {
+            "indexed": true,
+            "internalType": "uint256",
+            "name": "id",
+            "type": "uint256"
+          },
+          {
+            "indexed": false,
+            "internalType": "enum AGVoting.Statut",
+            "name": "statut",
+            "type": "uint8"
+          },
+          {
+            "indexed": false,
+            "internalType": "uint256",
+            "name": "pour",
+            "type": "uint256"
+          },
+          {
+            "indexed": false,
+            "internalType": "uint256",
+            "name": "contre",
+            "type": "uint256"
+          },
+          {
+            "indexed": false,
+            "internalType": "uint256",
+            "name": "abstention",
+            "type": "uint256"
+          }
+        ],
+        "name": "ResolutionClosed",
+        "type": "event"
+      },
+      {
+        "anonymous": false,
+        "inputs": [
+          {
+            "indexed": true,
+            "internalType": "uint256",
+            "name": "id",
+            "type": "uint256"
+          },
+          {
+            "indexed": false,
+            "internalType": "string",
+            "name": "titre",
+            "type": "string"
+          },
+          {
+            "indexed": false,
+            "internalType": "enum AGVoting.Majorite",
+            "name": "majorite",
+            "type": "uint8"
+          }
+        ],
+        "name": "ResolutionCreated",
+        "type": "event"
+      },
+      {
+        "anonymous": false,
+        "inputs": [
+          {
+            "indexed": true,
+            "internalType": "uint256",
+            "name": "id",
+            "type": "uint256"
+          },
+          {
+            "indexed": false,
+            "internalType": "uint256",
+            "name": "nombre",
+            "type": "uint256"
+          },
+          {
+            "indexed": false,
+            "internalType": "bool",
+            "name": "termine",
+            "type": "bool"
+          }
+        ],
+        "name": "TokensRestitues",
+        "type": "event"
+      },
+      {
+        "anonymous": false,
+        "inputs": [
+          {
+            "indexed": true,
+            "internalType": "uint256",
+            "name": "id",
+            "type": "uint256"
+          },
+          {
+            "indexed": true,
+            "internalType": "address",
+            "name": "votant",
+            "type": "address"
+          },
+          {
+            "indexed": false,
+            "internalType": "enum AGVoting.Choix",
+            "name": "choix",
+            "type": "uint8"
+          },
+          {
+            "indexed": false,
+            "internalType": "uint256",
+            "name": "poids",
+            "type": "uint256"
+          },
+          {
+            "indexed": false,
+            "internalType": "uint256",
+            "name": "poidsCompte",
+            "type": "uint256"
+          }
+        ],
+        "name": "Voted",
+        "type": "event"
+      },
+      {
+        "inputs": [],
+        "name": "MAX_RESTITUTIONS_PAR_TX",
+        "outputs": [
+          {
+            "internalType": "uint256",
+            "name": "",
+            "type": "uint256"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+      },
+      {
+        "inputs": [],
+        "name": "adresseBien",
+        "outputs": [
+          {
+            "internalType": "string",
+            "name": "",
+            "type": "string"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "uint256",
+            "name": "id",
+            "type": "uint256"
+          }
+        ],
+        "name": "closeResolution",
+        "outputs": [],
+        "stateMutability": "nonpayable",
+        "type": "function"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "string",
+            "name": "titre",
+            "type": "string"
+          },
+          {
+            "internalType": "string",
+            "name": "description",
+            "type": "string"
+          }
+        ],
+        "name": "createResolution",
+        "outputs": [
+          {
+            "internalType": "uint256",
+            "name": "",
+            "type": "uint256"
+          }
+        ],
+        "stateMutability": "nonpayable",
+        "type": "function"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "string",
+            "name": "titre",
+            "type": "string"
+          },
+          {
+            "internalType": "string",
+            "name": "description",
+            "type": "string"
+          },
+          {
+            "internalType": "enum AGVoting.Majorite",
+            "name": "majorite",
+            "type": "uint8"
+          }
+        ],
+        "name": "createResolutionWithMajority",
+        "outputs": [
+          {
+            "internalType": "uint256",
+            "name": "",
+            "type": "uint256"
+          }
+        ],
+        "stateMutability": "nonpayable",
+        "type": "function"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "uint256",
+            "name": "id",
+            "type": "uint256"
+          }
+        ],
+        "name": "getDecompteTetes",
+        "outputs": [
+          {
+            "internalType": "uint256",
+            "name": "nbPour",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256",
+            "name": "nbContre",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256",
+            "name": "nbAbstention",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256",
+            "name": "nbCoproprietaires",
+            "type": "uint256"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "uint256",
+            "name": "id",
+            "type": "uint256"
+          }
+        ],
+        "name": "getResolution",
+        "outputs": [
+          {
+            "internalType": "string",
+            "name": "titre",
+            "type": "string"
+          },
+          {
+            "internalType": "string",
+            "name": "description",
+            "type": "string"
+          },
+          {
+            "internalType": "uint256",
+            "name": "pour",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256",
+            "name": "contre",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256",
+            "name": "abstention",
+            "type": "uint256"
+          },
+          {
+            "internalType": "enum AGVoting.Statut",
+            "name": "statut",
+            "type": "uint8"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "uint256",
+            "name": "id",
+            "type": "uint256"
+          }
+        ],
+        "name": "getResolutionDetails",
+        "outputs": [
+          {
+            "internalType": "enum AGVoting.Majorite",
+            "name": "majorite",
+            "type": "uint8"
+          },
+          {
+            "internalType": "uint256",
+            "name": "totalPoids",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256",
+            "name": "nombreVotants",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256",
+            "name": "restitues",
+            "type": "uint256"
+          },
+          {
+            "internalType": "string",
+            "name": "referenceAG_",
+            "type": "string"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "uint256",
+            "name": "id",
+            "type": "uint256"
+          }
+        ],
+        "name": "getVotants",
+        "outputs": [
+          {
+            "internalType": "address[]",
+            "name": "",
+            "type": "address[]"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "uint256",
+            "name": "id",
+            "type": "uint256"
+          },
+          {
+            "internalType": "address",
+            "name": "compte",
+            "type": "address"
+          }
+        ],
+        "name": "getVote",
+        "outputs": [
+          {
+            "internalType": "enum AGVoting.Choix",
+            "name": "choix",
+            "type": "uint8"
+          },
+          {
+            "internalType": "uint256",
+            "name": "poids",
+            "type": "uint256"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "uint256",
+            "name": "id",
+            "type": "uint256"
+          },
+          {
+            "internalType": "address",
+            "name": "compte",
+            "type": "address"
+          }
+        ],
+        "name": "hasVoted",
+        "outputs": [
+          {
+            "internalType": "bool",
+            "name": "",
+            "type": "bool"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+      },
+      {
+        "inputs": [],
+        "name": "immatriculation",
+        "outputs": [
+          {
+            "internalType": "string",
+            "name": "",
+            "type": "string"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "string",
+            "name": "ref",
+            "type": "string"
+          }
+        ],
+        "name": "nouvelleAG",
+        "outputs": [],
+        "stateMutability": "nonpayable",
+        "type": "function"
+      },
+      {
+        "inputs": [],
+        "name": "referenceAG",
+        "outputs": [
+          {
+            "internalType": "string",
+            "name": "",
+            "type": "string"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "uint256",
+            "name": "",
+            "type": "uint256"
+          }
+        ],
+        "name": "referenceAGs",
+        "outputs": [
+          {
+            "internalType": "string",
+            "name": "",
+            "type": "string"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+      },
+      {
+        "inputs": [],
+        "name": "registry",
+        "outputs": [
+          {
+            "internalType": "contract ICoproWhitelist",
+            "name": "",
+            "type": "address"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+      },
+      {
+        "inputs": [],
+        "name": "resolutionCount",
+        "outputs": [
+          {
+            "internalType": "uint256",
+            "name": "",
+            "type": "uint256"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+      },
+      {
+        "inputs": [],
+        "name": "resolutionEnCours",
+        "outputs": [
+          {
+            "internalType": "bool",
+            "name": "existe",
+            "type": "bool"
+          },
+          {
+            "internalType": "uint256",
+            "name": "id",
+            "type": "uint256"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "uint256",
+            "name": "id",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256",
+            "name": "max",
+            "type": "uint256"
+          }
+        ],
+        "name": "restituer",
+        "outputs": [],
+        "stateMutability": "nonpayable",
+        "type": "function"
+      },
+      {
+        "inputs": [],
+        "name": "token",
+        "outputs": [
+          {
+            "internalType": "contract IERC20",
+            "name": "",
+            "type": "address"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "uint256",
+            "name": "id",
+            "type": "uint256"
+          },
+          {
+            "internalType": "enum AGVoting.Choix",
+            "name": "choix",
+            "type": "uint8"
+          }
+        ],
+        "name": "vote",
+        "outputs": [],
+        "stateMutability": "nonpayable",
+        "type": "function"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "uint256",
+            "name": "id",
+            "type": "uint256"
+          },
+          {
+            "internalType": "enum AGVoting.Choix",
+            "name": "choix",
+            "type": "uint8"
+          },
+          {
+            "internalType": "uint256",
+            "name": "deadline",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint8",
+            "name": "v",
+            "type": "uint8"
+          },
+          {
+            "internalType": "bytes32",
+            "name": "r",
+            "type": "bytes32"
+          },
+          {
+            "internalType": "bytes32",
+            "name": "s",
+            "type": "bytes32"
+          }
+        ],
+        "name": "voteWithPermit",
+        "outputs": [],
+        "stateMutability": "nonpayable",
+        "type": "function"
+      }
+    ]
+  }
+}
