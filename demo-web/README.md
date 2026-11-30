@@ -23,15 +23,16 @@ Un seul écran, une seule question, une seule action. Aucune icône : du texte, 
 | **Syndic** | Soit le vote en cours (« 5 sur 10 ont voté », résultat si l'on clôt maintenant, « Clore le vote »), soit « Quelle question poser à la résidence ? ». Le reste est en lien de pied de page : Ajouter un lot, Enregistrer une vente, Figer les tantièmes (tant qu'ils ne le sont pas). | Poser une question : 1 clic + 1 saisie · Clore : 2 clics · Ajouter un lot : 3 clics + 2 saisies · Vente : 3 clics + 1 saisie · Figer : 2 clics |
 | **Visiteur / notaire** | La question en cours et son résultat, en lecture seule. | — |
 
-Deux directions visuelles, même parcours, au choix par l'URL (le choix est mémorisé) :
-- `?style=bulletin` (défaut) : papier, encre, Fraunces, cases à cocher comme un bulletin de vote, tampon rouge « A voté ».
+Trois directions visuelles, même parcours, au choix par l'URL (le choix est mémorisé) :
+- `?style=rosso` (défaut) : fond blanc, rouge Ferrari (#D40000) en deuxième couleur, Archivo large et grasse en italique, ligne choisie en aplat rouge, bandeau « A voté » rouge.
+- `?style=bulletin` : papier, encre, Fraunces, cases à cocher comme un bulletin de vote, tampon rouge « A voté ».
 - `?style=aplats` : fond sombre, grands aplats de couleur, Space Grotesk.
 
-Les polices viennent de Google Fonts ; hors ligne, la page retombe sur Georgia et la police système.
+Les polices viennent de Google Fonts ; hors ligne, la page retombe sur Helvetica/Arial, Georgia et la police système.
 
 La traçabilité reste accessible par le lien **Registre** en pied de page : wallet ↔ lots ↔ tantièmes ↔ part ↔ voix ↔ jetons, l'agrégat par type de logement, le journal des transactions (liens explorateur) et les adresses des contrats. **Décisions** liste toutes les résolutions et leurs résultats.
 
-Captures : `capture-vote.png`, `capture-syndic.png`, `capture-mobile.png`, `capture-mobile-aplats.png`, `capture-deux-directions.png`, `capture-repartition.png` (registre).
+Captures (style rosso) : `capture-vote.png`, `capture-a-vote.png`, `capture-syndic.png`, `capture-syndic-question.png`, `capture-mobile.png` ; autres styles : `capture-mobile-bulletin.png`, `capture-mobile-aplats.png`, `capture-deux-directions.png`, `capture-repartition.png` (registre).
 
 ## Parcours de démo (≈ 4 min, résidence Les Tilleuls)
 1. **Le syndic** (sélecteur « Vous êtes ») : tape « Ravalement de façade », majorité simple, « Poser la question ».
