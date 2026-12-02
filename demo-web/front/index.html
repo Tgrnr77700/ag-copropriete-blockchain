@@ -3,118 +3,33 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AG Copropriété</title>
+<title>Assemblée générale</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..700&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400..600&family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,800..900&family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&family=Space+Grotesk:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="style.css">
+<script>
+  // Directions visuelles, même parcours : rosso (défaut), sauge, ardoise, lin (fond blanc, calmes), bulletin, aplats. Choix par ?style=
+  try { const s = new URLSearchParams(location.search).get("style"); if (s) localStorage.setItem("ag-style", s);
+    document.documentElement.dataset.style = s || localStorage.getItem("ag-style") || "rosso"; } catch { document.documentElement.dataset.style = "rosso"; }
+</script>
 </head>
 <body>
 <header class="top">
-  <div class="brand">
-    <span class="logo">⌂</span>
-    <div>
-      <h1>Assemblée Générale</h1>
-      <p class="muted" id="coproInfo">Chargement…</p>
-    </div>
-  </div>
-  <div class="wallet">
-    <span class="badge" id="netBadge"></span>
-    <select id="accountSelect" title="Comptes du nœud local"></select>
-    <button id="btnMetamask" class="secondary">Connecter MetaMask</button>
+  <div class="mark"><span id="resName">Copropriété</span><span class="ref" id="agRef"></span></div>
+  <div class="who">
+    <label id="demoLabel" class="hidden" for="accountSelect">Vous êtes</label>
+    <select id="accountSelect" class="hidden"></select>
+    <button id="btnConnect" class="link" type="button">Se connecter</button>
   </div>
 </header>
 
-<main>
-  <section class="card me">
-    <div>
-      <div class="label">Compte connecté</div>
-      <div class="mono" id="meAddr">—</div>
-      <div id="meRoles" class="badges"></div>
-    </div>
-    <div class="stat"><div class="label">Mes tantièmes</div><div class="big" id="meTant">—</div><div class="note" id="meLots"></div></div>
-    <div class="stat"><div class="label">Mes jetons</div><div class="big" id="meBalance">—</div></div>
-    <div class="stat"><div class="label">Tantièmes de la copropriété</div><div class="big" id="totalSupply">—</div></div>
-  </section>
+<main id="screen" aria-live="polite"><p class="lead">Un instant.</p></main>
 
-  <section>
-    <h2 class="section-title">Résolutions</h2>
-    <div id="resolutions" class="resolutions"></div>
-  </section>
-
-  <section class="card">
-    <div class="res-head">
-      <h2>Répartition des tantièmes · wallet ↔ propriété</h2>
-      <span class="muted" id="repSummary"></span>
-    </div>
-    <p class="note" id="repRegle"></p>
-    <div class="grid2 rep">
-      <div class="scroll">
-        <table class="tbl">
-          <thead><tr><th>Wallet</th><th>Lot(s)</th><th class="num">Tantièmes</th><th>Quote-part</th><th class="num">Poids de vote</th><th class="num">Jetons détenus</th></tr></thead>
-          <tbody id="repList"></tbody>
-        </table>
-      </div>
-      <div>
-        <h3 class="sub">Par type de lot</h3>
-        <table class="tbl">
-          <thead><tr><th>Type</th><th class="num">Coef.</th><th class="num">Lots</th><th class="num">Tantièmes / lot</th><th class="num">Total</th></tr></thead>
-          <tbody id="typeList"></tbody>
-        </table>
-        <p class="note">Coef. = pondération du barème appliquée à la surface (getBareme). Les tantièmes sont répartis au prorata des surfaces pondérées, puis figés.</p>
-      </div>
-    </div>
-  </section>
-
-  <section id="syndicPanel" class="grid2 hidden">
-    <div class="card">
-      <h2>Lots et copropriétaires</h2>
-      <form id="formLot">
-        <input id="lotAddr" placeholder="Wallet du propriétaire 0x…" required>
-        <div class="row">
-          <select id="lotType"></select>
-          <input id="lotSurface" type="number" min="1" placeholder="Surface m²" required>
-          <input id="lotTant" type="number" min="1" placeholder="Tantièmes" required>
-        </div>
-        <button>Ajouter le lot</button>
-        <p class="note" id="lotNote"></p>
-      </form>
-      <div id="figerBox" class="row hidden">
-        <input id="figerBase" type="number" min="1" value="1000" title="Base de tantièmes">
-        <button id="btnFiger" type="button">Figer les tantièmes</button>
-      </div>
-      <h3 class="sub">Vente d'un lot</h3>
-      <form id="formVente">
-        <div class="row">
-          <select id="venteLot"></select>
-          <input id="venteAddr" placeholder="Wallet de l'acquéreur 0x…" required>
-        </div>
-        <button>Transférer le lot</button>
-        <p class="note">Les tantièmes et les jetons suivent le lot vers le nouveau wallet (transferLot).</p>
-      </form>
-    </div>
-    <div class="card">
-      <h2>Nouvelle résolution</h2>
-      <form id="formResolution">
-        <input id="resTitre" placeholder="Titre" required>
-        <textarea id="resDesc" rows="3" placeholder="Description"></textarea>
-        <select id="resMaj">
-          <option value="0">Art. 24 · majorité simple des exprimés</option>
-          <option value="1">Art. 25 · majorité absolue des tantièmes</option>
-          <option value="2">Art. 26 · 2/3 des tantièmes</option>
-        </select>
-        <button>Créer la résolution</button>
-        <p id="resOpenNote" class="note hidden"></p>
-      </form>
-    </div>
-  </section>
-
-
-  <section class="card">
-    <h2>Journal des transactions</h2>
-    <ul id="log" class="log"></ul>
-    <p class="note" id="adresses"></p>
-  </section>
-</main>
-
-<div id="toast" class="toast hidden"></div>
+<footer class="foot">
+  <nav id="nav"></nav>
+  <p id="foot"></p>
+</footer>
 
 <script src="vendor/ethers.umd.min.js"></script>
 <script src="config.js"></script>
