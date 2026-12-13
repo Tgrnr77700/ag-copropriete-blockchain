@@ -284,6 +284,17 @@
         "type": "error"
       },
       {
+        "inputs": [
+          {
+            "internalType": "uint256",
+            "name": "resolution",
+            "type": "uint256"
+          }
+        ],
+        "name": "VoteOuvert",
+        "type": "error"
+      },
+      {
         "anonymous": false,
         "inputs": [
           {
