@@ -479,3 +479,41 @@ describe("Intégrité d'un vote ouvert", function () {
     expect(await registry.tantiemes(carol.address)).to.equal(0n);
   });
 });
+
+describe("Empreinte du procès-verbal", function () {
+  const H = ethers.id("pv signé"), AUTRE = ethers.id("autre fichier");
+
+  async function agClose() {
+    const f = await loadFixture(deployFixture);
+    await f.voting.createResolution("Toiture", "");
+    await f.voting.closeResolution(0);
+    return f;
+  }
+
+  it("enregistre l'empreinte et le CID du PV d'une AG, lisibles par tous", async function () {
+    const { voting, intrus } = await agClose();
+    await expect(voting.publierPV(0, H, "bafyExemple")).to.emit(voting, "PVPublie").withArgs(0, H, "bafyExemple");
+    const [empreinte, cid] = await voting.connect(intrus).getPV(0);
+    expect(empreinte).to.equal(H);
+    expect(cid).to.equal("bafyExemple");
+  });
+
+  it("interdit de remplacer un PV publié, mais permet d'ajouter le CID plus tard", async function () {
+    const { voting } = await agClose();
+    await voting.publierPV(0, H, "");
+    await expect(voting.publierPV(0, AUTRE, "x")).to.be.revertedWithCustomError(voting, "PVDejaPublie");
+    await voting.publierPV(0, H, "bafyExemple");
+    await expect(voting.publierPV(0, H, "bafyAutre")).to.be.revertedWithCustomError(voting, "PVDejaPublie");
+  });
+
+  it("réserve la publication au syndic, après clôture, pour une AG qui existe", async function () {
+    const { voting, alice } = await loadFixture(deployFixture);
+    await expect(voting.publierPV(0, H, "")).to.be.revertedWithCustomError(voting, "PVSansDecision");
+    await voting.createResolution("Toiture", "");
+    await expect(voting.publierPV(0, H, "")).to.be.revertedWithCustomError(voting, "ResolutionDejaOuverte");
+    await voting.closeResolution(0);
+    await expect(voting.connect(alice).publierPV(0, H, "")).to.be.revertedWithCustomError(voting, "PasSyndic");
+    await expect(voting.publierPV(7, H, "")).to.be.revertedWithCustomError(voting, "PVSansDecision");
+    await expect(voting.publierPV(0, ethers.ZeroHash, "")).to.be.revertedWithCustomError(voting, "EmpreinteVide");
+  });
+});

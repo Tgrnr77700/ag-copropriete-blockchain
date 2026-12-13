@@ -3,9 +3,9 @@
   "chainId": 31337,
   "syndic": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
   "contracts": {
-    "CoproWhitelist": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
-    "CoproToken": "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
-    "AGVoting": "0x9fE46736679d2D9a65F0992F2272dE9f3c7fa6e0"
+    "CoproWhitelist": "0x68B1D87F95878fE05B998F19b66F4baba5De1aed",
+    "CoproToken": "0x3Aa5ebB10DC797CAC828524e59A333d0A371443c",
+    "AGVoting": "0xc6e7DF5E7b4f2A278906862b61205850344D4e7d"
   },
   "explorer": null,
   "constructorArgs": {
@@ -15,14 +15,14 @@
       "Résidence Les Tilleuls, 8 allée des Tilleuls, 69003 Lyon"
     ],
     "CoproToken": [
-      "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+      "0x68B1D87F95878fE05B998F19b66F4baba5De1aed",
       "Tantiemes Les Tilleuls",
       "TIL",
       "1"
     ],
     "AGVoting": [
-      "0x5FbDB2315678afecb367f032d93F642f64180aa3",
-      "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+      "0x68B1D87F95878fE05B998F19b66F4baba5De1aed",
+      "0x3Aa5ebB10DC797CAC828524e59A333d0A371443c",
       "AG ordinaire 2026"
     ]
   },
@@ -2285,6 +2285,33 @@
         "type": "error"
       },
       {
+        "inputs": [],
+        "name": "EmpreinteVide",
+        "type": "error"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "uint256",
+            "name": "ag",
+            "type": "uint256"
+          }
+        ],
+        "name": "PVDejaPublie",
+        "type": "error"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "uint256",
+            "name": "ag",
+            "type": "uint256"
+          }
+        ],
+        "name": "PVSansDecision",
+        "type": "error"
+      },
+      {
         "inputs": [
           {
             "internalType": "address",
@@ -2383,6 +2410,31 @@
           }
         ],
         "name": "AGOuverte",
+        "type": "event"
+      },
+      {
+        "anonymous": false,
+        "inputs": [
+          {
+            "indexed": true,
+            "internalType": "uint256",
+            "name": "ag",
+            "type": "uint256"
+          },
+          {
+            "indexed": false,
+            "internalType": "bytes32",
+            "name": "empreinte",
+            "type": "bytes32"
+          },
+          {
+            "indexed": false,
+            "internalType": "string",
+            "name": "cid",
+            "type": "string"
+          }
+        ],
+        "name": "PVPublie",
         "type": "event"
       },
       {
@@ -2639,6 +2691,30 @@
         "inputs": [
           {
             "internalType": "uint256",
+            "name": "ag",
+            "type": "uint256"
+          }
+        ],
+        "name": "getPV",
+        "outputs": [
+          {
+            "internalType": "bytes32",
+            "name": "empreinte",
+            "type": "bytes32"
+          },
+          {
+            "internalType": "string",
+            "name": "cid",
+            "type": "string"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "uint256",
             "name": "id",
             "type": "uint256"
           }
@@ -2804,6 +2880,19 @@
         "type": "function"
       },
       {
+        "inputs": [],
+        "name": "nombreAG",
+        "outputs": [
+          {
+            "internalType": "uint256",
+            "name": "",
+            "type": "uint256"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+      },
+      {
         "inputs": [
           {
             "internalType": "string",
@@ -2812,6 +2901,29 @@
           }
         ],
         "name": "nouvelleAG",
+        "outputs": [],
+        "stateMutability": "nonpayable",
+        "type": "function"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "uint256",
+            "name": "ag",
+            "type": "uint256"
+          },
+          {
+            "internalType": "bytes32",
+            "name": "empreinte",
+            "type": "bytes32"
+          },
+          {
+            "internalType": "string",
+            "name": "cid",
+            "type": "string"
+          }
+        ],
+        "name": "publierPV",
         "outputs": [],
         "stateMutability": "nonpayable",
         "type": "function"

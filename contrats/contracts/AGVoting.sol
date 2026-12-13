@@ -69,6 +69,11 @@ contract AGVoting is ReentrancyGuard {
 
     string[] public referenceAGs;
 
+    /// @dev Empreinte SHA-256 du PV (signé) et, si le syndic l'a publié, son identifiant IPFS.
+    struct PV { bytes32 empreinte; string cid; }
+    mapping(uint256 => PV) private _pv;
+    mapping(uint256 => uint256) private _resolutionsParAG;
+
     event AGOuverte(uint32 indexed ag, string referenceAG);
     event ResolutionCreated(uint256 indexed id, string titre, Majorite majorite);
     /// @param poids jetons déposés ; poidsCompte = voix retenues après plafonnement (article 22).
@@ -85,6 +90,11 @@ contract AGVoting is ReentrancyGuard {
     error AucunJeton(address compte);
     error RestitutionDejaTerminee(uint256 id);
     error ChoixInvalide();
+    error PVSansDecision(uint256 ag);
+    error PVDejaPublie(uint256 ag);
+    error EmpreinteVide();
+
+    event PVPublie(uint256 indexed ag, bytes32 empreinte, string cid);
 
     modifier onlySyndic() {
         if (!registry.hasRole(registry.SYNDIC_ROLE(), msg.sender)) revert PasSyndic(msg.sender);
@@ -136,6 +146,26 @@ contract AGVoting is ReentrancyGuard {
         emit ResolutionClosed(id, s, r.pour, r.contre, r.abstention);
 
         _restituer(id, r, MAX_RESTITUTIONS_PAR_TX);
+    }
+
+    /// @notice Inscrit le PV d'une AG. Il ne peut plus être remplacé ; seul un CID absent peut être ajouté.
+    function publierPV(uint256 ag, bytes32 empreinte, string calldata cid) external onlySyndic {
+        _exigerAucuneEnCours();
+        if (_resolutionsParAG[ag] == 0) revert PVSansDecision(ag);
+        if (empreinte == bytes32(0)) revert EmpreinteVide();
+        PV storage p = _pv[ag];
+        if (p.empreinte != bytes32(0) && (p.empreinte != empreinte || bytes(p.cid).length != 0)) revert PVDejaPublie(ag);
+        p.empreinte = empreinte;
+        p.cid = cid;
+        emit PVPublie(ag, empreinte, cid);
+    }
+
+    function getPV(uint256 ag) external view returns (bytes32 empreinte, string memory cid) {
+        return (_pv[ag].empreinte, _pv[ag].cid);
+    }
+
+    function nombreAG() external view returns (uint256) {
+        return referenceAGs.length;
     }
 
     /// @notice Poursuit la restitution si la clôture n'a pas pu tout rendre. Appelable par n'importe qui.
@@ -266,6 +296,7 @@ contract AGVoting is ReentrancyGuard {
         r.nbCoproprietaires = uint32(registry.nombreCoproprietaires());
         r.ag = uint32(referenceAGs.length - 1);
         _enCoursPlusUn = id + 1;
+        ++_resolutionsParAG[r.ag];
         emit ResolutionCreated(id, titre, majorite);
     }
 

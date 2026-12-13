@@ -44,6 +44,7 @@ const ERREURS = {
   DepasseTantiemes: "Trop de tantièmes.", JetonsEnCoursDeVote: "Des jetons de ce propriétaire sont engagés dans un vote. Attendez la clôture.",
   RestitutionDejaTerminee: "Les voix ont déjà été rendues.", ChoixInvalide: "Choix invalide.",
   VoteOuvert: "Un vote est ouvert : les lots ne changent pas avant sa clôture.",
+  PVDejaPublie: "Le PV de cette AG est déjà enregistré : il ne peut pas être remplacé.", PVSansDecision: "Cette AG n'a aucune décision.", EmpreinteVide: "Empreinte vide.",
   LotInactif: "Ce lot n'existe plus.", LotInconnu: "Ce lot n'existe pas.", EtatDejaFige: "Les tantièmes sont déjà figés.",
   TantiemesFiges: "Les tantièmes sont déjà figés.", SurfaceNulle: "La surface doit être supérieure à 0.", CoefficientNul: "Coefficient nul.",
   AucunLotACalculer: "Ajoutez d'abord des lots.", BaseNulle: "La base doit être supérieure à 0.",
@@ -473,14 +474,46 @@ function registre() {
 
 /* ---------- Procès-verbal ---------- */
 // Une AG = les résolutions qui portent sa référence. Le PV n'est édité qu'une fois toutes closes.
-function ecranPV() {
-  const d = st.data, refs = [...new Set(d.resolutions.map(r => r.ref))].reverse();
+async function ecranPV() {
+  const d = st.data, { ag } = st.c, refs = [...new Set(d.resolutions.map(r => r.ref))];
+  const tous = await Promise.all([...Array(Number(await ag.nombreAG())).keys()].map(async i => ({ i, ref: await ag.referenceAGs(i), pv: await ag.getPV(i) })));
+  const ags = tous.filter(x => refs.includes(x.ref)).reverse();
+  if (st.view !== "pv") return;
+  const publie = pv => pv.empreinte === ethers.ZeroHash ? "PV non enregistré" : "Empreinte enregistrée";
   show(`<p class="kicker">Procès-verbal</p><h1>Le PV en PDF.</h1>
-    ${refs.length ? `<ul class="list">${refs.map((ref, i) => { const rs = d.resolutions.filter(r => r.ref === ref), ouvert = rs.some(r => r.statut === "EnCours");
-      return `<li><span class="t">${esc(ref)}</span><span class="s">${rs.length} résolution(s)${ouvert ? ", vote en cours" : ""}</span>
-        ${ouvert ? "" : `<button class="link" data-pv="${i}" type="button">Télécharger le PV (PDF)</button>`}</li>`; }).join("")}</ul>`
-      : `<p class="lead">Aucune décision pour le moment.</p>`}`);
-  $("screen").querySelectorAll("[data-pv]").forEach(b => b.onclick = () => telechargerPV(refs[Number(b.dataset.pv)]));
+    ${ags.length ? `<ul class="list">${ags.map(x => { const rs = d.resolutions.filter(r => r.ref === x.ref), ouvert = rs.some(r => r.statut === "EnCours");
+      return `<li><span class="t">${esc(x.ref)}</span><span class="s">${rs.length} résolution(s)${ouvert ? ", vote en cours" : ""} · ${publie(x.pv)}
+          ${x.pv.cid ? ` · <a href="https://ipfs.io/ipfs/${encodeURIComponent(x.pv.cid)}" target="_blank" rel="noopener">Ouvrir sur IPFS</a>` : ""}</span>
+        ${ouvert ? "" : `<button class="link" data-pv="${x.i}" type="button">Télécharger le PV (PDF)</button>`}</li>`; }).join("")}</ul>`
+      : `<p class="lead">Aucune décision pour le moment.</p>`}
+    ${st.isSyndic && ags.length && !d.open ? `<h2>Enregistrer le PV signé</h2>
+      <form id="fPV">
+        <label class="f">Assemblée<select id="pvAG">${ags.map(x => `<option value="${x.i}">${esc(x.ref)}</option>`).join("")}</select></label>
+        <label class="f">Fichier PDF<input id="pvFichier" type="file" accept="application/pdf" required></label>
+        <label class="f">Jeton Pinata, pour l'envoyer sur IPFS (facultatif)<input id="pvJeton" type="password" autocomplete="off"></label>
+        <p class="small">IPFS est public et permanent : n'y envoyez que des données d'essai.</p>
+        <div><button class="btn">Enregistrer le PV</button></div>
+      </form>` : ""}
+    <h2>Vérifier un PV</h2>
+    <label class="f">Choisissez le fichier reçu<input id="pvVerif" type="file" accept="application/pdf"></label>
+    <p class="say" id="pvRes"></p>`);
+  $("screen").querySelectorAll("[data-pv]").forEach(b => b.onclick = () => telechargerPV(tous[Number(b.dataset.pv)].ref));
+  $("pvVerif").onchange = async e => {
+    const f = e.target.files[0]; if (!f) return;
+    const h = await window.IPFS.empreinte(await f.arrayBuffer()), trouve = tous.find(x => x.pv.empreinte === h);
+    $("pvRes").textContent = trouve ? `Authentique : c'est le PV enregistré pour « ${trouve.ref} ».` : "Ce fichier ne correspond à aucun PV enregistré.";
+  };
+  if ($("fPV")) $("fPV").onsubmit = async e => {
+    e.preventDefault();
+    const n = Number($("pvAG").value), f = $("pvFichier").files[0], jeton = $("pvJeton").value.trim();
+    try {
+      const h = await window.IPFS.empreinte(await f.arrayBuffer());
+      let cid = "";
+      if (jeton) { waiting("Envoi du PV sur IPFS."); cid = await window.IPFS.envoyerIPFS(f, f.name, jeton); }
+      runTx("Enregistrement du PV.", () => st.c.ag.publierPV(n, h, cid),
+        () => done("PV enregistré.", cid ? `Il est consultable sur IPFS (${esc(cid)}) et son empreinte est sur la blockchain.` : "Son empreinte est sur la blockchain."));
+    } catch (err) { show(`<h1>PV non enregistré.</h1><p class="lead">${esc(errMsg(err))}</p>`); }
+  };
 }
 async function donneesPV(ref) {
   const d = st.data, { ag } = st.c;
