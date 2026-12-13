@@ -503,7 +503,7 @@ async function ecranPV() {
   show(`<p class="kicker">Procès-verbal</p><h1>Le PV en PDF.</h1>
     ${ags.length ? `<ul class="list">${ags.map(x => { const rs = d.resolutions.filter(r => r.ref === x.ref), ouvert = rs.some(r => r.statut === "EnCours");
       return `<li><span class="t">${esc(x.ref)}</span><span class="s">${rs.length} résolution(s)${ouvert ? ", vote en cours" : ""} · ${publie(x.pv)}
-          ${x.pv.cid ? ` · <a href="https://ipfs.io/ipfs/${encodeURIComponent(x.pv.cid)}" target="_blank" rel="noopener">Ouvrir sur IPFS</a>` : ""}</span>
+          ${x.pv.cid ? ` · <a href="https://gateway.pinata.cloud/ipfs/${encodeURIComponent(x.pv.cid)}" target="_blank" rel="noopener">Ouvrir sur IPFS</a>` : ""}</span>
         ${ouvert ? "" : `<button class="link" data-pv="${x.i}" type="button">Télécharger le PV (PDF)</button>`}</li>`; }).join("")}</ul>`
       : `<p class="lead">Aucune décision pour le moment.</p>`}
     ${st.isSyndic && ags.length && !d.open ? `<h2>Enregistrer le PV signé</h2>
