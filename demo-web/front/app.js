@@ -57,6 +57,13 @@ function errMsg(e) {
   if (e?.revert?.name) return ERREURS[e.revert.name] || e.revert.name;
   if (e?.code === "INSUFFICIENT_FUNDS") return "Pas assez d'ETH de test pour les frais. Passez par un faucet.";
   if (e?.code === "NETWORK_ERROR" || /fetch|network/i.test(e?.message || "")) return "Le réseau ne répond pas. Réessayez dans un instant.";
+  // Erreur renvoyée par le portefeuille et non reconnue par ethers : montrer son message d'origine.
+  const brut = e?.error || e?.info?.error;
+  if (brut?.message) {
+    console.error(e);
+    const detail = brut.data?.message || brut.data?.cause?.message;
+    return `MetaMask a répondu : ${brut.message}${detail ? " / " + detail : ""} (code ${brut.code ?? "?"})`;
+  }
   return e?.shortMessage || e?.message || String(e);
 }
 function contracts(runner) {
