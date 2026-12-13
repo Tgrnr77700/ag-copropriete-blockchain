@@ -84,8 +84,12 @@ async function runTx(text, fns, onDone) {
   try {
     for (const fn of [].concat(fns)) {
       waiting(text);
-      const r = await (await fn()).wait();
-      log(`${text} (bloc ${r.blockNumber}, gas ${r.gasUsed})`, r.hash);
+      const tx = await fn();
+      const r = await window.Envoi.attendreConfirmation(st.readProvider, tx, { onLent: () => {
+        const p = $("screen").querySelector(".lead");
+        if (p) p.textContent = "Toujours en attente. Dans MetaMask : Activité, puis Accélérer. Cette page continuera toute seule.";
+      } });
+      log(r ? `${text} (bloc ${r.blockNumber}, gas ${r.gasUsed})` : `${text} (transaction accélérée dans le portefeuille)`, r ? r.hash : null);
     }
     st.busy = false; st.view = "home";
     await refresh(false);
@@ -114,7 +118,11 @@ async function init() {
   if (!CFG.localAccounts) {
     [...new Set((CFG.residence?.lots || []).map(l => l.address.toLowerCase()))].forEach((a, i) => st.names[a] = `Copropriétaire ${String.fromCharCode(65 + i)}`);
     st.c = contracts(st.readProvider);
-    return refresh().catch(e => show(`<h1>Lecture impossible.</h1><p class="lead">${esc(errMsg(e))}</p>`));
+    await refresh().catch(e => show(`<h1>Lecture impossible.</h1><p class="lead">${esc(errMsg(e))}</p>`));
+    // Site déjà autorisé dans le portefeuille : se reconnecter sans rien demander (après F5 notamment).
+    const eth = await findProvider();
+    if (eth && (await eth.request({ method: "eth_accounts" }).catch(() => [])).length) connectMetamask();
+    return;
   }
   const sel = $("accountSelect");
   try {
@@ -154,6 +162,11 @@ async function ensureChain(eth) {
   }
 }
 async function connectMetamask() {
+  if (st.connexion) return;
+  st.connexion = true;
+  try { await connecter(); } finally { st.connexion = false; }
+}
+async function connecter() {
   const eth = await findProvider();
   if (!eth) return show(`<h1>Aucun portefeuille.</h1><p class="lead">Ouvrez cette page dans Chrome, Edge ou Firefox avec l'extension MetaMask.</p><button class="btn" id="ok" type="button">Revenir</button>`), $("ok").onclick = () => go("home");
   try {
@@ -168,7 +181,7 @@ async function connectMetamask() {
   } catch (e) { show(`<h1>Connexion impossible.</h1><p class="lead">${esc(errMsg(e))}</p>`); }
 }
 async function setSigner(signer) {
-  st.signer = signer; st.me = await signer.getAddress(); st.c = contracts(signer);
+  st.signer = signer; st.me = await signer.getAddress(); st.c = contracts(window.Envoi.avecFrais(signer, st.readProvider));
   $("btnConnect").textContent = st.wallet === "metamask" ? short(st.me) : "MetaMask";
   log("Connecté : " + nameOf(st.me));
   await refresh();
@@ -176,7 +189,7 @@ async function setSigner(signer) {
 
 /* ---------- Lecture ---------- */
 async function load() {
-  const { wl, token, ag } = st.c;
+  const { wl, token, ag } = contracts(st.readProvider);
   const [immat, total, adr, ref, enCours, nRes, nLots, fige, rep, bareme, taux, base] = await Promise.all([
     wl.immatriculation(), wl.totalTantiemes(), wl.adresseBien(), ag.referenceAG(), ag.resolutionEnCours(), ag.resolutionCount(), wl.lotCount(),
     wl.etatFige(), wl.getRepartition(), wl.getBareme(), token.tauxJetonParTantieme(), wl.baseTantiemes()]);
@@ -482,7 +495,7 @@ function registre() {
 /* ---------- Procès-verbal ---------- */
 // Une AG = les résolutions qui portent sa référence. Le PV n'est édité qu'une fois toutes closes.
 async function ecranPV() {
-  const d = st.data, { ag } = st.c, refs = [...new Set(d.resolutions.map(r => r.ref))];
+  const d = st.data, { ag } = contracts(st.readProvider), refs = [...new Set(d.resolutions.map(r => r.ref))];
   const tous = await Promise.all([...Array(Number(await ag.nombreAG())).keys()].map(async i => ({ i, ref: await ag.referenceAGs(i), pv: await ag.getPV(i) })));
   const ags = tous.filter(x => refs.includes(x.ref)).reverse();
   if (st.view !== "pv") return;
@@ -523,7 +536,7 @@ async function ecranPV() {
   };
 }
 async function donneesPV(ref) {
-  const d = st.data, { ag } = st.c;
+  const d = st.data, { ag } = contracts(st.readProvider);
   const resolutions = await Promise.all(d.resolutions.filter(r => r.ref === ref).map(async r => {
     const votants = await ag.getVotants(r.id);
     const votes = await Promise.all(votants.map(async adresse => { const [c, poids] = await ag.getVote(r.id, adresse); return { adresse, choix: Number(c), poids }; }));
