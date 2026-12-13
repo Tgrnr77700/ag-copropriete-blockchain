@@ -61,3 +61,10 @@ Ajouter au dépôt `deployments/arbitrumSepolia.json` (il ne contient que des ad
 ## IPFS
 
 Sur la page « Procès-verbal », le jeton Pinata (compte gratuit sur pinata.cloud) se saisit au moment de l'envoi. IPFS est public et permanent : uniquement des données d'essai.
+
+## En un double-clic
+
+- `DEMO-EN-LIGNE.bat` : au premier lancement, déploie et publie les contrats (étapes 1 et 2 faites avant) ; ensuite, ouvre seulement le site branché sur les mêmes adresses et affiche les liens Arbiscan.
+- `DEMO-SECOURS-LOCALE.bat` : démo hors ligne, sans MetaMask ni compte.
+
+Prérequis : Git et Node.js. Python n'est pas nécessaire.
