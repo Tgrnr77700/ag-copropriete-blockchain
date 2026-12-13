@@ -176,7 +176,7 @@ async function load() {
   const resolutions = await Promise.all([...Array(Number(nRes)).keys()].map(async id => {
     const [r, det, tetes] = await Promise.all([ag.getResolution(id), ag.getResolutionDetails(id), ag.getDecompteTetes(id)]);
     return { id, titre: r[0], description: r[1], pour: r[2], contre: r[3], abst: r[4], statut: STATUTS[Number(r[5])] || "EnCours",
-      majorite: Number(det[0]), supply: det[1], nbVotants: Number(det[2]), restitues: Number(det[3]), tetes };
+      majorite: Number(det[0]), ref: det[4], supply: det[1], nbVotants: Number(det[2]), restitues: Number(det[3]), tetes };
   }));
   const d = { immat, total, adr, ref, open: enCours[0] ? resolutions[Number(enCours[1])] : null, resolutions, lots, fige, rep, bareme, taux, base };
   d.soldes = await Promise.all(rep[0].map(a => token.balanceOf(a)));
@@ -206,7 +206,7 @@ function go(view) {
   st.view = view;
   const d = st.data;
   ({ home: () => st.isSyndic ? syndicHome(d) : (st.isCopro || d.mesTant > 0n) ? coproHome(d) : guestHome(d),
-     lot: formLot, vente: formVente, figer: formFiger, decisions: decisions, registre: registre })[view]?.();
+     lot: formLot, vente: formVente, figer: formFiger, decisions: decisions, registre: registre, pv: ecranPV })[view]?.();
   renderNav();
   window.scrollTo(0, 0);
 }
@@ -216,7 +216,7 @@ function renderNav() {
   if (st.view !== "home") items.push(["home", "Accueil"]);
   if (st.isSyndic && !d.fige) items.push(["figer", "Figer les tantièmes"]);
   if (st.isSyndic) items.push(["lot", "Ajouter un lot"], ["vente", "Enregistrer une vente"]);
-  items.push(["decisions", "Décisions"], ["registre", "Registre"]);
+  items.push(["decisions", "Décisions"], ["pv", "Procès-verbal"], ["registre", "Registre"]);
   $("nav").innerHTML = items.filter(([v]) => v !== st.view).map(([v, t]) => `<button class="link" data-go="${v}" type="button">${t}</button>`).join("");
   $("nav").querySelectorAll("[data-go]").forEach(b => b.onclick = () => go(b.dataset.go));
 }
@@ -469,6 +469,34 @@ function registre() {
     <h2>Journal</h2>
     <ul class="log">${journal.map(j => `<li>${j.t} · ${esc(j.msg)}${j.hash && CFG.explorer ? ` · <a href="${CFG.explorer}/tx/${j.hash}" target="_blank" rel="noopener">preuve</a>` : ""}</li>`).join("") || "<li>Rien pour le moment.</li>"}</ul>
     <p class="small" style="word-break:break-all;margin-top:16px">Réseau ${esc(CFG.chainName || CFG.network)} (chainId ${CFG.chainId}) · registre ${link(CFG.addresses.whitelist)} · jeton ${link(CFG.addresses.token)} · vote ${link(CFG.addresses.voting)}</p>`);
+}
+
+/* ---------- Procès-verbal ---------- */
+// Une AG = les résolutions qui portent sa référence. Le PV n'est édité qu'une fois toutes closes.
+function ecranPV() {
+  const d = st.data, refs = [...new Set(d.resolutions.map(r => r.ref))].reverse();
+  show(`<p class="kicker">Procès-verbal</p><h1>Le PV en PDF.</h1>
+    ${refs.length ? `<ul class="list">${refs.map((ref, i) => { const rs = d.resolutions.filter(r => r.ref === ref), ouvert = rs.some(r => r.statut === "EnCours");
+      return `<li><span class="t">${esc(ref)}</span><span class="s">${rs.length} résolution(s)${ouvert ? ", vote en cours" : ""}</span>
+        ${ouvert ? "" : `<button class="link" data-pv="${i}" type="button">Télécharger le PV (PDF)</button>`}</li>`; }).join("")}</ul>`
+      : `<p class="lead">Aucune décision pour le moment.</p>`}`);
+  $("screen").querySelectorAll("[data-pv]").forEach(b => b.onclick = () => telechargerPV(refs[Number(b.dataset.pv)]));
+}
+async function donneesPV(ref) {
+  const d = st.data, { ag } = st.c;
+  const resolutions = await Promise.all(d.resolutions.filter(r => r.ref === ref).map(async r => {
+    const votants = await ag.getVotants(r.id);
+    const votes = await Promise.all(votants.map(async adresse => { const [c, poids] = await ag.getVote(r.id, adresse); return { adresse, choix: Number(c), poids }; }));
+    return { ...r, total: r.supply, votes };
+  }));
+  return { referenceAG: ref, immatriculation: d.immat, adresse: d.adr, reseau: CFG.chainName || CFG.network, chainId: CFG.chainId,
+    contratVote: CFG.addresses.voting, date: new Date().toLocaleDateString("fr-FR"), resolutions };
+}
+async function telechargerPV(ref) {
+  try {
+    const doc = window.PV.pdfPV(window.PV.lignesPV(await donneesPV(ref)), window.jspdf.jsPDF);
+    doc.save(`PV-${ref.normalize("NFD").replace(/[^A-Za-z0-9]+/g, "-")}.pdf`);
+  } catch (e) { show(`<h1>PV non édité.</h1><p class="lead">${esc(errMsg(e))}</p>`); }
 }
 
 $("btnConnect").onclick = () => connectMetamask();
