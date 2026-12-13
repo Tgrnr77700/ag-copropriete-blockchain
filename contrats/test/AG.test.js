@@ -460,3 +460,22 @@ describe("Règles de majorité liées au poids", function () {
     expect((await voting.getResolution(0)).statut).to.equal(REJETEE);
   });
 });
+
+describe("Intégrité d'un vote ouvert", function () {
+  it("refuse d'envoyer des jetons au contrat de vote sans voter (ils y resteraient bloqués)", async function () {
+    const { token, voting, alice } = await loadFixture(deployFixture);
+    await expect(token.connect(alice).transfer(await voting.getAddress(), 400))
+      .to.be.revertedWithCustomError(token, "TransfertNonAutorise");
+  });
+
+  it("gèle la composition de la copropriété tant qu'une résolution est ouverte", async function () {
+    const { registry, voting, bob, carol, dave } = await loadFixture(deployFixture);
+    await voting.createResolution("Toiture", "");
+    await expect(registry.addCoproprietaire(dave.address, 5000)).to.be.revertedWithCustomError(registry, "VoteOuvert");
+    await expect(registry.removeCoproprietaire(bob.address)).to.be.revertedWithCustomError(registry, "VoteOuvert");
+    await expect(registry.transferLot(2, dave.address)).to.be.revertedWithCustomError(registry, "VoteOuvert");
+    await voting.closeResolution(0);
+    await registry.transferLot(2, dave.address);
+    expect(await registry.tantiemes(carol.address)).to.equal(0n);
+  });
+});

@@ -8,6 +8,11 @@ interface ICoproTokenSync {
     function synchroniser(address account) external;
     function lockedOf(address account) external view returns (uint256);
     function tauxJetonParTantieme() external view returns (uint256);
+    function votingContract() external view returns (address);
+}
+
+interface IVoteEnCours {
+    function resolutionEnCours() external view returns (bool existe, uint256 id);
 }
 
 /// @title CoproWhitelist - registre des lots, des tantièmes et des copropriétaires
@@ -87,6 +92,7 @@ contract CoproWhitelist is Ownable, AccessControl {
     error EtatDejaFige();
     error AucunLotACalculer();
     error BaseNulle();
+    error VoteOuvert(uint256 resolution);
 
     constructor(address syndic, string memory _immatriculation, string memory _adresseBien) Ownable(syndic) {
         immatriculation = _immatriculation;
@@ -378,6 +384,7 @@ contract CoproWhitelist is Ownable, AccessControl {
     function _modifierTantiemes(address compte, uint256 nouveau) private {
         uint256 ancien = tantiemes[compte];
         if (ancien == nouveau) return;
+        _exigerAucunVoteOuvert();
         tantiemes[compte] = nouveau;
         emit TantiemesModifies(compte, ancien, nouveau);
 
@@ -417,6 +424,16 @@ contract CoproWhitelist is Ownable, AccessControl {
 
     function _exigerAucunVote(address compte) private view {
         if (token != address(0) && ICoproTokenSync(token).lockedOf(compte) != 0) revert JetonsEnCoursDeVote(compte);
+    }
+
+    /// @dev Le total des tantièmes et le nombre de têtes sont photographiés à la création d'une résolution :
+    ///      la composition de la copropriété ne doit pas changer tant qu'elle n'est pas close et restituée.
+    function _exigerAucunVoteOuvert() private view {
+        if (token == address(0)) return;
+        address voting = ICoproTokenSync(token).votingContract();
+        if (voting == address(0)) return;
+        (bool existe, uint256 id) = IVoteEnCours(voting).resolutionEnCours();
+        if (existe) revert VoteOuvert(id);
     }
 
     function _getActif(uint256 lotId) private view returns (Lot storage l) {

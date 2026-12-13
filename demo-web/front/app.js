@@ -41,8 +41,9 @@ const ERREURS = {
   ResolutionDejaOuverte: "Une question est déjà ouverte. Closez-la d'abord.", ResolutionNonOuverte: "Ce vote est déjà clos.",
   ResolutionInconnue: "Ce vote n'existe pas.", DejaInscrit: "Adresse déjà inscrite.", NonInscrit: "Adresse non inscrite.",
   TantiemesNuls: "Les tantièmes doivent être supérieurs à 0.", AdresseNulle: "L'adresse est vide.",
-  DepasseTantiemes: "Trop de tantièmes.", JetonsEnCoursDeVote: "Le vendeur a voté sur la question en cours. Attendez la clôture.",
+  DepasseTantiemes: "Trop de tantièmes.", JetonsEnCoursDeVote: "Des jetons de ce propriétaire sont engagés dans un vote. Attendez la clôture.",
   RestitutionDejaTerminee: "Les voix ont déjà été rendues.", ChoixInvalide: "Choix invalide.",
+  VoteOuvert: "Un vote est ouvert : les lots ne changent pas avant sa clôture.",
   LotInactif: "Ce lot n'existe plus.", LotInconnu: "Ce lot n'existe pas.", EtatDejaFige: "Les tantièmes sont déjà figés.",
   TantiemesFiges: "Les tantièmes sont déjà figés.", SurfaceNulle: "La surface doit être supérieure à 0.", CoefficientNul: "Coefficient nul.",
   AucunLotACalculer: "Ajoutez d'abord des lots.", BaseNulle: "La base doit être supérieure à 0.",
@@ -168,8 +169,8 @@ async function setSigner(signer) {
 /* ---------- Lecture ---------- */
 async function load() {
   const { wl, token, ag } = st.c;
-  const [total, adr, ref, enCours, nRes, nLots, fige, rep, bareme, taux, base] = await Promise.all([
-    wl.totalTantiemes(), wl.adresseBien(), ag.referenceAG(), ag.resolutionEnCours(), ag.resolutionCount(), wl.lotCount(),
+  const [immat, total, adr, ref, enCours, nRes, nLots, fige, rep, bareme, taux, base] = await Promise.all([
+    wl.immatriculation(), wl.totalTantiemes(), wl.adresseBien(), ag.referenceAG(), ag.resolutionEnCours(), ag.resolutionCount(), wl.lotCount(),
     wl.etatFige(), wl.getRepartition(), wl.getBareme(), token.tauxJetonParTantieme(), wl.baseTantiemes()]);
   const lots = await Promise.all([...Array(Number(nLots)).keys()].map(async id => ({ id, ...(await wl.getLot(id)).toObject() })));
   const resolutions = await Promise.all([...Array(Number(nRes)).keys()].map(async id => {
@@ -177,7 +178,7 @@ async function load() {
     return { id, titre: r[0], description: r[1], pour: r[2], contre: r[3], abst: r[4], statut: STATUTS[Number(r[5])] || "EnCours",
       majorite: Number(det[0]), supply: det[1], nbVotants: Number(det[2]), restitues: Number(det[3]), tetes };
   }));
-  const d = { total, adr, ref, open: enCours[0] ? resolutions[Number(enCours[1])] : null, resolutions, lots, fige, rep, bareme, taux, base };
+  const d = { immat, total, adr, ref, open: enCours[0] ? resolutions[Number(enCours[1])] : null, resolutions, lots, fige, rep, bareme, taux, base };
   d.soldes = await Promise.all(rep[0].map(a => token.balanceOf(a)));
   d.depots = await token.balanceOf(CFG.addresses.voting);
   if (st.me) {
@@ -197,7 +198,7 @@ async function refresh(render = true) {
   const nom = CFG.residence?.nom || d.adr.split(",")[0];
   $("resName").textContent = nom; $("agRef").textContent = d.ref;
   document.title = `${nom} · Assemblée générale`;
-  $("foot").textContent = `${d.adr} · réseau de test ${CFG.chainName || CFG.network}`;
+  $("foot").textContent = `${d.adr} · immatriculation ${d.immat} · réseau de test ${CFG.chainName || CFG.network}`;
   renderNav();
   if (render && !st.busy) go(st.view);
 }
@@ -411,8 +412,8 @@ function formVente() {
   const f = $("fV");
   const upd = async () => {
     const l = lots.find(x => x.id === Number($("sLot").value)), a = $("sAddr").value.trim();
-    const bloque = d.open && await st.c.ag.hasVoted(d.open.id, l.proprietaire);
-    $("sSay").innerHTML = bloque ? `${esc(nameOf(l.proprietaire))} a voté sur la question en cours. La vente sera possible après la clôture.`
+    const bloque = !!d.open;
+    $("sSay").innerHTML = bloque ? "Un vote est ouvert. La vente sera possible après la clôture."
       : `Les <b>${fmt(l.tantiemes)} voix</b> passent de ${esc(nameOf(l.proprietaire))} à ${ethers.isAddress(a) ? esc(nameOf(a)) : "l'acheteur"}.`;
     $("sGo").disabled = !!bloque;
   };

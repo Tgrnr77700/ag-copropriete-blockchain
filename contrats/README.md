@@ -1,6 +1,6 @@
 # AG de copropriété : smart contracts (ERC-20 + whitelist)
 
-Hardhat 2, Solidity 0.8.28, OpenZeppelin 5.6. 29 tests passent (`npm test`).
+Hardhat 2, Solidity 0.8.28, OpenZeppelin 5.6. 31 tests passent (`npm test`).
 
 ## Architecture
 
@@ -30,7 +30,7 @@ lot (type, surface m², coefficient de situation)
 - **Coefficient de situation** par lot : 100 = neutre, par exemple 110 pour un étage élevé, 90 pour un rez-de-chaussée sur cour.
 - **Taux jeton/tantième** : paramètre du constructeur de `CoproToken` (1 par défaut, comme le demande le sujet). Il ne change pas les rapports de force, seulement l'unité ; il est immuable pour que le poids d'un vote ne bouge pas en cours de route.
 - Un wallet peut détenir plusieurs lots (par exemple un T3 et une cave) : ses tantièmes s'additionnent.
-- Vente d'un lot : `transferLot(lotId, acheteur)`. Les tantièmes et les jetons passent du vendeur à l'acheteur automatiquement.
+- Vente d'un lot : `transferLot(lotId, acheteur)`. Les tantièmes et les jetons passent du vendeur à l'acheteur automatiquement. Tant qu'une résolution est ouverte (ou pas entièrement restituée), aucun lot ne peut être ajouté, vendu ni retiré (`VoteOuvert`) : le total des tantièmes et le nombre de copropriétaires sont ceux de l'ouverture du vote.
 
 **Vues pour le tableau de bord** : `getLot(id)`, `getLotsDe(wallet)`, `getCoproprietaire(wallet)` (lots détaillés, tantièmes, millièmes, poids de vote), `getRepartition()` (tous les wallets avec tantièmes, millièmes, poids), `simulerTantiemes(base)` (aperçu avant de figer), `getBareme()`.
 
@@ -127,7 +127,7 @@ Le projet est fait pour être testé, pas pour la production :
 
 ```bash
 npm install
-npm test                       # 29 tests
+npm test                       # 31 tests
 REPORT_GAS=1 npm test          # avec rapport de gas
 npx hardhat node               # terminal 1
 npm run deploy:local           # terminal 2 : résidence Les Tilleuls, écrit deployments/localhost.json (adresses + ABI)

@@ -114,10 +114,11 @@ contract CoproToken is ERC20, ERC20Permit {
         bool autorise =
             from == address(0) // mint (contrôlé dans synchroniser / mint)
             || to == address(0) // burn (seulement via synchroniser)
-            || (to == voting && voting != address(0) && registry.isWhitelisted(from)) // dépôt de vote
+            // dépôt de vote : seul le contrat de vote peut le déclencher, via vote() (un envoi direct resterait bloqué)
+            || (to == voting && voting != address(0) && msg.sender == voting && registry.isWhitelisted(from))
             || (from == voting && voting != address(0)); // restitution
         if (!autorise) {
-            if (!registry.isWhitelisted(to)) revert NonWhitelisted(to);
+            if (to != voting && !registry.isWhitelisted(to)) revert NonWhitelisted(to);
             revert TransfertNonAutorise(from, to);
         }
         super._update(from, to, value);
