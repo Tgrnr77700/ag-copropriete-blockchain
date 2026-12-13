@@ -11,9 +11,15 @@ Chaque copropriétaire reçoit un jeton ERC-20 par tantième : le poids de son v
 
 | Dossier | Contenu |
 |---|---|
-| [`contrats/`](contrats/) | Projet Hardhat : 3 contrats Solidity (`CoproWhitelist`, `CoproToken`, `AGVoting`), 31 tests, scripts de déploiement et de vérification. Voir [`contrats/README.md`](contrats/README.md). |
+| [`contrats/`](contrats/) | Projet Hardhat : 3 contrats Solidity (`CoproWhitelist`, `CoproToken`, `AGVoting`), 40 tests, scripts de déploiement et de vérification. Voir [`contrats/README.md`](contrats/README.md). |
 | [`demo-web/`](demo-web/) | Front de démonstration statique (HTML + ethers v6, sans build) : répartition wallet ↔ lots ↔ tantièmes, vote, clôture, restitution. Voir [`demo-web/README.md`](demo-web/README.md). |
 | [`docs/`](docs/) | Présentation de soutenance (`AG_copropriete_presentation.pptx`) et sujet du TP (PDF). |
+
+## Procès-verbal
+
+La page « Procès-verbal » édite le PV d'une AG en PDF, enregistre son empreinte SHA-256 sur la blockchain (`publierPV`), l'envoie si on le souhaite sur IPFS, et permet à chacun de vérifier un fichier reçu.
+
+Mise en ligne : [DEPLOIEMENT-SEPOLIA.md](DEPLOIEMENT-SEPOLIA.md).
 
 ## Architecture
 
@@ -54,7 +60,7 @@ Prérequis : Node.js 18 ou plus.
 # 1. Contrats et tests
 cd contrats
 npm install
-npm test                      # 31 tests
+npm test                      # 40 tests
 
 # 2. Démo locale
 npx hardhat node              # terminal 1

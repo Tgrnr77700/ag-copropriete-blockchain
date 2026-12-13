@@ -26,6 +26,9 @@ async function main() {
     throw new Error("Aucune clé de déploiement : `npx hardhat vars set TESTNET_PRIVATE_KEY` (wallet de test uniquement).");
   }
   const syndic = signers[0];
+  if (chainId === 421614 && (await ethers.provider.getBalance(syndic.address)) === 0n) {
+    throw new Error(`Le compte ${syndic.address} n'a pas d'ETH de test Arbitrum Sepolia : passez par un faucet.`);
+  }
   const IMMAT = process.env.IMMATRICULATION || "AB1-234-567";
   const ADRESSE = process.env.ADRESSE_BIEN || `${NOM}, 8 allée des Tilleuls, 69003 Lyon`;
   const REF_AG = process.env.REFERENCE_AG || "AG ordinaire 2026";
