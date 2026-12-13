@@ -54,6 +54,10 @@ async function deployerSurSepolia() {
   if (!hh(["run", "scripts/deploy.js", "--network", "arbitrumSepolia"], { DEMO_WALLETS: adresses.join(",") })) {
     throw new Error("Déploiement refusé (message ci-dessus). Si la clé manque, dans le dossier contrats :\n  npx.cmd hardhat vars set TESTNET_PRIVATE_KEY");
   }
+  if (!hh(["run", "scripts/approvisionner.js", "--network", "arbitrumSepolia"])) {
+    console.log("\nETH de test non réparti. Après un passage au faucet, dans le dossier contrats :");
+    console.log("  npx.cmd hardhat run scripts/approvisionner.js --network arbitrumSepolia");
+  }
   if (!hh(["run", "scripts/verify.js", "--network", "arbitrumSepolia"])) {
     console.log("\nContrats déployés, mais code source non publié sur Arbiscan. Pour recommencer, dans le dossier contrats :");
     console.log("  npx.cmd hardhat vars set ETHERSCAN_API_KEY\n  npm.cmd run verify:arbitrum-sepolia");
