@@ -517,3 +517,22 @@ describe("Empreinte du procès-verbal", function () {
     await expect(voting.publierPV(0, ethers.ZeroHash, "")).to.be.revertedWithCustomError(voting, "EmpreinteVide");
   });
 });
+
+describe("Nouvelle AG et son propre PV", function () {
+  it("rattache les questions suivantes à la nouvelle AG, qui reçoit son propre PV", async function () {
+    const { voting, alice } = await loadFixture(deployFixture);
+    await voting.createResolution("Toiture", "");
+    await voting.closeResolution(0);
+    await voting.publierPV(0, ethers.id("pv 1"), "");
+    await expect(voting.connect(alice).nouvelleAG("AG extraordinaire 2026")).to.be.revertedWithCustomError(voting, "PasSyndic");
+    await expect(voting.nouvelleAG("AG extraordinaire 2026")).to.emit(voting, "AGOuverte").withArgs(1, "AG extraordinaire 2026");
+    expect(await voting.referenceAG()).to.equal("AG extraordinaire 2026");
+    await voting.createResolution("Local vélos", "");
+    expect((await voting.getResolutionDetails(1))[4]).to.equal("AG extraordinaire 2026");
+    await expect(voting.nouvelleAG("Autre")).to.be.revertedWithCustomError(voting, "ResolutionDejaOuverte");
+    await voting.closeResolution(1);
+    await voting.publierPV(1, ethers.id("pv 2"), "bafyExemple");
+    expect((await voting.getPV(1))[1]).to.equal("bafyExemple");
+    expect((await voting.getPV(0))[0]).to.equal(ethers.id("pv 1"));
+  });
+});

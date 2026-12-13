@@ -227,7 +227,7 @@ function go(view) {
   st.view = view;
   const d = st.data;
   ({ home: () => st.isSyndic ? syndicHome(d) : (st.isCopro || d.mesTant > 0n) ? coproHome(d) : guestHome(d),
-     lot: formLot, vente: formVente, figer: formFiger, decisions: decisions, registre: registre, pv: ecranPV })[view]?.();
+     lot: formLot, vente: formVente, figer: formFiger, decisions: decisions, registre: registre, pv: ecranPV, ag: formAG })[view]?.();
   renderNav();
   window.scrollTo(0, 0);
 }
@@ -356,7 +356,7 @@ function syndicHome(d) {
       <div class="confirm"><button class="btn" id="a" type="button">Ajouter un lot</button>${d.lots.length ? `<button class="link" id="b" type="button">figer les tantièmes</button>` : ""}</div>`),
       $("a").onclick = () => go("lot"), $("b") && ($("b").onclick = () => go("figer"));
   }
-  show(`<p class="kicker">${fmt(d.rep[0].length)} copropriétaires · ${fmt(d.total)} voix</p>
+  show(`<p class="kicker">${esc(d.ref)} · ${fmt(d.rep[0].length)} copropriétaires · ${fmt(d.total)} voix</p>
     <form id="fVote">
       <label class="f q">Quelle question poser à la résidence ?<input id="vTitre" required maxlength="120" placeholder="Ravalement de la façade" autofocus></label>
       <label class="f">Une précision, si besoin<input id="vDesc" maxlength="300" placeholder="Devis de 84 000 €, travaux au printemps"></label>
@@ -364,7 +364,9 @@ function syndicHome(d) {
         <div class="seg" id="seg">${MAJ.map((m, i) => `<label><input type="radio" name="maj" value="${i}" ${i ? "" : "checked"}>majorité ${m.nom}</label>`).join("")}</div>
         <span id="majTxt">${MAJ[0].txt}</span></div>
       <div><button class="btn">Poser la question</button></div>
-    </form>`);
+    </form>
+    <p class="small" style="margin-top:26px">Cette question rejoindra « ${esc(d.ref)} ». <button class="link" id="nAG" type="button">Ouvrir une nouvelle AG</button></p>`);
+  $("nAG").onclick = () => go("ag");
   const f = $("fVote");
   f.onchange = () => $("majTxt").textContent = MAJ[Number(new FormData(f).get("maj"))].txt;
   f.onsubmit = e => {
@@ -372,6 +374,26 @@ function syndicHome(d) {
     const titre = $("vTitre").value.trim(), desc = $("vDesc").value.trim(), maj = Number(new FormData(f).get("maj"));
     runTx("La question part.", () => st.c.ag.createResolutionWithMajority(titre, desc, maj),
       () => done("La question est posée.", `Les copropriétaires peuvent voter dès maintenant sur « ${esc(titre)} ».`));
+  };
+}
+
+// Nouvelle AG : les questions suivantes lui appartiennent, et elle aura son propre PV.
+async function formAG() {
+  const { ag } = contracts(st.readProvider);
+  const deja = await Promise.all([...Array(Number(await ag.nombreAG())).keys()].map(i => ag.referenceAGs(i)));
+  if (st.view !== "ag") return;
+  show(`<p class="kicker"><b>Nouvelle assemblée</b> · l'actuelle : ${esc(st.data.ref)}</p><h1>Ouvrir une nouvelle AG.</h1>
+    <p class="lead">Les prochaines questions lui appartiendront, et elle aura son propre procès-verbal.</p>
+    <form id="fAG">
+      <label class="f q">Nom de l'AG<input id="agNom" required maxlength="80" placeholder="AG extraordinaire 2026" autofocus></label>
+      <div><button class="btn">Ouvrir l'AG</button></div>
+    </form>`);
+  $("fAG").onsubmit = e => {
+    e.preventDefault();
+    const el = $("agNom"), nom = el.value.trim();
+    if (deja.some(r => r.toLowerCase() === nom.toLowerCase())) { el.setCustomValidity("Ce nom est déjà pris par une autre AG."); el.reportValidity(); el.oninput = () => el.setCustomValidity(""); return; }
+    runTx("Ouverture de l'AG.", () => st.c.ag.nouvelleAG(nom),
+      () => done("L'AG est ouverte.", `Les prochaines questions appartiendront à « ${esc(nom)} ».`));
   };
 }
 
