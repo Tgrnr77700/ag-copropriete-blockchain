@@ -1,6 +1,6 @@
 # AG de copropriété : smart contracts (ERC-20 + whitelist)
 
-Hardhat 2, Solidity 0.8.28, OpenZeppelin 5.6. 40 tests passent (`npm test`).
+Hardhat 2, Solidity 0.8.28, OpenZeppelin 5.6. 44 tests passent (`npm test`).
 
 ## Architecture
 
@@ -127,7 +127,7 @@ Le projet est fait pour être testé, pas pour la production :
 
 ```bash
 npm install
-npm test                       # 40 tests
+npm test                       # 44 tests
 REPORT_GAS=1 npm test          # avec rapport de gas
 npx hardhat node               # terminal 1
 npm run deploy:local           # terminal 2 : résidence Les Tilleuls, écrit deployments/localhost.json (adresses + ABI)

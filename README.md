@@ -11,7 +11,7 @@ Chaque copropriétaire reçoit un jeton ERC-20 par tantième : le poids de son v
 
 | Dossier | Contenu |
 |---|---|
-| [`contrats/`](contrats/) | Projet Hardhat : 3 contrats Solidity (`CoproWhitelist`, `CoproToken`, `AGVoting`), 40 tests, scripts de déploiement et de vérification. Voir [`contrats/README.md`](contrats/README.md). |
+| [`contrats/`](contrats/) | Projet Hardhat : 3 contrats Solidity (`CoproWhitelist`, `CoproToken`, `AGVoting`), 44 tests, scripts de déploiement et de vérification. Voir [`contrats/README.md`](contrats/README.md). |
 | [`demo-web/`](demo-web/) | Front de démonstration statique (HTML + ethers v6, sans build) : répartition wallet ↔ lots ↔ tantièmes, vote, clôture, restitution. Voir [`demo-web/README.md`](demo-web/README.md). |
 | [`docs/`](docs/) | Présentation de soutenance (`AG_copropriete_presentation.pptx`) et sujet du TP (PDF). |
 
@@ -60,7 +60,7 @@ Prérequis : Node.js 18 ou plus.
 # 1. Contrats et tests
 cd contrats
 npm install
-npm test                      # 40 tests
+npm test                      # 44 tests
 
 # 2. Démo locale
 npx hardhat node              # terminal 1
